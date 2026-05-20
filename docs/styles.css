@@ -288,9 +288,9 @@ h2 {
 }
 
 .link-card {
-  display: grid;
-  align-content: space-between;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   min-height: 180px;
   padding: 24px;
@@ -302,9 +302,10 @@ h2 {
 
 .link-card-trophy {
   display: block;
+  flex-shrink: 0;
   width: 72px;
   height: 72px;
-  margin: 0 auto 12px;
+  margin: auto auto 10px;
   object-fit: contain;
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
   pointer-events: none;
@@ -313,7 +314,6 @@ h2 {
 .link-card-trophy--fa-cup {
   width: 86px;
   height: 86px;
-  margin-bottom: 6px;
 }
 
 .link-card:hover {
@@ -322,13 +322,21 @@ h2 {
 }
 
 .link-card span {
+  flex-shrink: 0;
+  margin-bottom: 12px;
   font-size: 1.35rem;
   font-weight: 800;
+  line-height: 1.25;
 }
 
 .link-card strong {
+  flex-shrink: 0;
   color: #94a3b8;
   font-size: 0.95rem;
+}
+
+.link-card:not(:has(.link-card-trophy)) strong {
+  margin-top: auto;
 }
 
 .latest-update-card {
@@ -1212,23 +1220,22 @@ caption.standings-prize-caption {
   .link-card-trophy {
     width: 44px;
     height: 44px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .link-card-trophy--fa-cup {
     width: 52px;
     height: 52px;
-    margin-bottom: 0;
   }
 
   .link-card span {
+    margin-bottom: 8px;
     font-size: 0.92rem;
     line-height: 1.15;
   }
 
   .link-card strong {
     display: block;
-    margin-top: 6px;
     font-size: 0.7rem;
     line-height: 1.2;
     font-weight: 600;
