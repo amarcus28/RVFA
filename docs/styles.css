@@ -1161,6 +1161,49 @@ caption.standings-prize-caption {
   background: #0f172a;
 }
 
+.pdf-frame--compact {
+  min-height: 50vh;
+}
+
+.league-update-archive {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.league-update-archive-heading {
+  margin-bottom: 24px;
+  font-size: 1.35rem;
+}
+
+.league-update-past + .league-update-past {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.league-update-past-heading {
+  margin-bottom: 16px;
+  font-size: 1.15rem;
+  color: #e2e8f0;
+}
+
+.league-update-pdf-link {
+  margin-top: 20px;
+  font-size: 0.88rem;
+}
+
+.league-update-pdf-link a {
+  color: #64748b;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.league-update-pdf-link a:hover {
+  color: #94a3b8;
+  text-decoration: underline;
+}
+
 @media (max-width: 640px) {
   .page {
     width: min(1120px, calc(100% - 16px));

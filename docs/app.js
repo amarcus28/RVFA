@@ -1,5 +1,6 @@
 const dataUrl = "./data/rvfa.json";
-const leagueUpdateUrl = "./data/league_updates/latest.md";
+const leagueUpdatesManifestUrl = "./data/league_updates/updates.json";
+const leagueUpdatesBaseUrl = "./data/league_updates/";
 const leagueHistoryUrl = "./data/league-history.json";
 
 function escapeHtml(value) {
@@ -209,25 +210,152 @@ function startGameweekDeadlineCountdown() {
   }, 1000);
 }
 
+function leagueUpdateAssetUrl(filename) {
+  return `${leagueUpdatesBaseUrl}${encodeURIComponent(filename)}`;
+}
+
+function renderLeagueUpdatePdf(filename, { compact = false } = {}) {
+  const url = leagueUpdateAssetUrl(filename);
+  const frameClass = compact ? "pdf-frame pdf-frame--compact" : "pdf-frame";
+
+  return `<p><a class="button-link" href="${escapeHtml(url)}">Open PDF</a></p>
+    <object class="${frameClass}" data="${escapeHtml(url)}" type="application/pdf">
+      <p>
+        Your browser could not display the PDF inline.
+        <a href="${escapeHtml(url)}">Open the update PDF instead.</a>
+      </p>
+    </object>`;
+}
+
+async function fetchLeagueUpdateMarkdown(filename) {
+  const response = await fetch(leagueUpdateAssetUrl(filename));
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  return response.text();
+}
+
+function renderLeagueUpdatePdfLink(update) {
+  if (!update.pdf || !update.markdown) {
+    return "";
+  }
+
+  const url = leagueUpdateAssetUrl(update.pdf);
+
+  return `<p class="league-update-pdf-link"><a href="${escapeHtml(url)}">View PDF</a></p>`;
+}
+
+async function renderLeagueUpdateEntry(update, { compactPdf = false } = {}) {
+  if (update.markdown) {
+    const markdown = await fetchLeagueUpdateMarkdown(update.markdown);
+    return `${markdownToHtml(markdown)}${renderLeagueUpdatePdfLink(update)}`;
+  }
+
+  if (update.pdf) {
+    return renderLeagueUpdatePdf(update.pdf, { compact: compactPdf });
+  }
+
+  throw new Error("Update has no markdown or PDF");
+}
+
+function formatLeagueUpdatePublished(isoDate) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+
+  if (!match) {
+    return isoDate;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+
+  return `${month}/${day}/${String(year).slice(-2)}`;
+}
+
+function leagueUpdateLabel(update) {
+  if (update.published) {
+    return formatLeagueUpdatePublished(update.published);
+  }
+
+  return update.label ?? (update.gameweek != null ? `Gameweek ${update.gameweek}` : "League update");
+}
+
+function leagueUpdateHeadingId(update) {
+  if (update.published) {
+    return `league-update-${update.published}`;
+  }
+
+  if (update.gameweek != null) {
+    return `league-update-gw-${update.gameweek}`;
+  }
+
+  return `league-update-${leagueUpdateLabel(update).replace(/\s+/g, "-").toLowerCase()}`;
+}
+
+async function renderLeagueUpdateArchive(updates) {
+  const sections = await Promise.all(
+    updates.map(async (update) => {
+      const label = leagueUpdateLabel(update);
+      const headingId = leagueUpdateHeadingId(update);
+      const content = await renderLeagueUpdateEntry(update, { compactPdf: true });
+
+      return `<section class="league-update-past" aria-labelledby="${escapeHtml(headingId)}">
+        <h3 class="league-update-past-heading" id="${escapeHtml(headingId)}">${escapeHtml(label)}</h3>
+        <div class="league-update">${content}</div>
+      </section>`;
+    }),
+  );
+
+  return `<h3 class="league-update-archive-heading">Earlier this season</h3>${sections.join("")}`;
+}
+
 async function renderHomePage() {
   const status = document.querySelector("#league-update-status");
   const container = document.querySelector("#league-update");
+  const archive = document.querySelector("#league-update-archive");
 
   if (!status || !container) {
     return;
   }
 
   try {
-    const response = await fetch(leagueUpdateUrl);
+    const response = await fetch(leagueUpdatesManifestUrl);
+
     if (!response.ok) {
       throw new Error(`${response.status} ${response.statusText}`);
     }
 
-    const markdown = await response.text();
-    container.innerHTML = markdownToHtml(markdown);
-    status.textContent = "Gameweek 37";
+    const manifest = await response.json();
+    const updates = Array.isArray(manifest.updates) ? manifest.updates : [];
+
+    if (!updates.length) {
+      throw new Error("No league updates listed");
+    }
+
+    const [latest, ...earlier] = updates;
+
+    status.textContent = leagueUpdateLabel(latest);
+    container.innerHTML = await renderLeagueUpdateEntry(latest);
+
+    if (archive) {
+      if (!earlier.length) {
+        archive.hidden = true;
+        archive.innerHTML = "";
+      } else {
+        archive.hidden = false;
+        archive.innerHTML = await renderLeagueUpdateArchive(earlier);
+      }
+    }
   } catch (error) {
     status.textContent = "No update found";
+
+    if (archive) {
+      archive.hidden = true;
+      archive.innerHTML = "";
+    }
+
     container.innerHTML = `<p>Could not load the latest league update: ${escapeHtml(error.message)}</p>`;
   }
 }

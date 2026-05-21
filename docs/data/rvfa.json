@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-05-20T05:37:03.794Z",
+  "generatedAt": "2026-05-21T06:24:53.602Z",
   "season": "2025-26",
   "seasonName": "2025/26",
   "currentGameweek": 37,
-  "totalPlayers": 13103076,
+  "totalPlayers": 13104056,
   "playerLookup": {
     "1": {
       "webName": "Raya",
@@ -1276,10 +1276,30 @@
       },
       "matches": [
         {
+          "id": 143634696,
+          "event": 38,
+          "isBye": false,
+          "winner": null,
+          "knockoutName": "Final",
+          "tiebreak": null,
+          "entry1": {
+            "entryId": 582309,
+            "entryName": "Cucu Eats Paella",
+            "playerName": "Alex Lowman",
+            "points": 0
+          },
+          "entry2": {
+            "entryId": 1162261,
+            "entryName": "Club Finesse",
+            "playerName": "Ryan Hall",
+            "points": 0
+          }
+        },
+        {
           "id": 140483386,
           "event": 37,
           "isBye": false,
-          "winner": null,
+          "winner": 582309,
           "knockoutName": "Semi-final",
           "tiebreak": null,
           "entry1": {
@@ -1299,7 +1319,7 @@
           "id": 140483387,
           "event": 37,
           "isBye": false,
-          "winner": null,
+          "winner": 1162261,
           "knockoutName": "Semi-final",
           "tiebreak": null,
           "entry1": {
@@ -1882,6 +1902,33 @@
           "page": 1,
           "results": [
             {
+              "id": 143634696,
+              "entry_1_entry": 582309,
+              "entry_1_name": "Cucu Eats Paella",
+              "entry_1_player_name": "Alex Lowman",
+              "entry_1_points": 0,
+              "entry_1_win": 0,
+              "entry_1_draw": 0,
+              "entry_1_loss": 0,
+              "entry_1_total": 0,
+              "entry_2_entry": 1162261,
+              "entry_2_name": "Club Finesse",
+              "entry_2_player_name": "Ryan Hall",
+              "entry_2_points": 0,
+              "entry_2_win": 0,
+              "entry_2_draw": 0,
+              "entry_2_loss": 0,
+              "entry_2_total": 0,
+              "is_knockout": true,
+              "league": 3042307,
+              "winner": null,
+              "seed_value": null,
+              "event": 38,
+              "tiebreak": null,
+              "is_bye": false,
+              "knockout_name": "Final"
+            },
+            {
               "id": 140483386,
               "entry_1_entry": 3955023,
               "entry_1_name": "Flo(rian) Milli",
@@ -1901,7 +1948,7 @@
               "entry_2_total": 0,
               "is_knockout": true,
               "league": 3042307,
-              "winner": null,
+              "winner": 582309,
               "seed_value": null,
               "event": 37,
               "tiebreak": null,
@@ -1928,7 +1975,7 @@
               "entry_2_total": 0,
               "is_knockout": true,
               "league": 3042307,
-              "winner": null,
+              "winner": 1162261,
               "seed_value": null,
               "event": 37,
               "tiebreak": null,
@@ -2712,10 +2759,30 @@
     },
     "matches": [
       {
+        "id": 143634696,
+        "event": 38,
+        "isBye": false,
+        "winner": null,
+        "knockoutName": "Final",
+        "tiebreak": null,
+        "entry1": {
+          "entryId": 582309,
+          "entryName": "Cucu Eats Paella",
+          "playerName": "Alex Lowman",
+          "points": 0
+        },
+        "entry2": {
+          "entryId": 1162261,
+          "entryName": "Club Finesse",
+          "playerName": "Ryan Hall",
+          "points": 0
+        }
+      },
+      {
         "id": 140483386,
         "event": 37,
         "isBye": false,
-        "winner": null,
+        "winner": 582309,
         "knockoutName": "Semi-final",
         "tiebreak": null,
         "entry1": {
@@ -2735,7 +2802,7 @@
         "id": 140483387,
         "event": 37,
         "isBye": false,
-        "winner": null,
+        "winner": 1162261,
         "knockoutName": "Semi-final",
         "tiebreak": null,
         "entry1": {
@@ -3318,6 +3385,33 @@
         "page": 1,
         "results": [
           {
+            "id": 143634696,
+            "entry_1_entry": 582309,
+            "entry_1_name": "Cucu Eats Paella",
+            "entry_1_player_name": "Alex Lowman",
+            "entry_1_points": 0,
+            "entry_1_win": 0,
+            "entry_1_draw": 0,
+            "entry_1_loss": 0,
+            "entry_1_total": 0,
+            "entry_2_entry": 1162261,
+            "entry_2_name": "Club Finesse",
+            "entry_2_player_name": "Ryan Hall",
+            "entry_2_points": 0,
+            "entry_2_win": 0,
+            "entry_2_draw": 0,
+            "entry_2_loss": 0,
+            "entry_2_total": 0,
+            "is_knockout": true,
+            "league": 3042307,
+            "winner": null,
+            "seed_value": null,
+            "event": 38,
+            "tiebreak": null,
+            "is_bye": false,
+            "knockout_name": "Final"
+          },
+          {
             "id": 140483386,
             "entry_1_entry": 3955023,
             "entry_1_name": "Flo(rian) Milli",
@@ -3337,7 +3431,7 @@
             "entry_2_total": 0,
             "is_knockout": true,
             "league": 3042307,
-            "winner": null,
+            "winner": 582309,
             "seed_value": null,
             "event": 37,
             "tiebreak": null,
@@ -3364,7 +3458,7 @@
             "entry_2_total": 0,
             "is_knockout": true,
             "league": 3042307,
-            "winner": null,
+            "winner": 1162261,
             "seed_value": null,
             "event": 37,
             "tiebreak": null,
@@ -4258,10 +4352,30 @@
         },
         "matches": [
           {
+            "id": 143754044,
+            "event": 38,
+            "isBye": false,
+            "winner": null,
+            "knockoutName": "Final",
+            "tiebreak": null,
+            "entry1": {
+              "entryId": 5873477,
+              "entryName": "Van der Pump Rules",
+              "playerName": "Seamus Magee",
+              "points": 0
+            },
+            "entry2": {
+              "entryId": 5872206,
+              "entryName": "Hot Gassy Stink Lord",
+              "playerName": "Reece Coetzee",
+              "points": 0
+            }
+          },
+          {
             "id": 140751420,
             "event": 37,
             "isBye": false,
-            "winner": null,
+            "winner": 5873477,
             "knockoutName": "Semi-final",
             "tiebreak": null,
             "entry1": {
@@ -4281,7 +4395,7 @@
             "id": 140751421,
             "event": 37,
             "isBye": false,
-            "winner": null,
+            "winner": 5872206,
             "knockoutName": "Semi-final",
             "tiebreak": null,
             "entry1": {
@@ -4544,6 +4658,33 @@
             "page": 1,
             "results": [
               {
+                "id": 143754044,
+                "entry_1_entry": 5873477,
+                "entry_1_name": "Van der Pump Rules",
+                "entry_1_player_name": "Seamus Magee",
+                "entry_1_points": 0,
+                "entry_1_win": 0,
+                "entry_1_draw": 0,
+                "entry_1_loss": 0,
+                "entry_1_total": 0,
+                "entry_2_entry": 5872206,
+                "entry_2_name": "Hot Gassy Stink Lord",
+                "entry_2_player_name": "Reece Coetzee",
+                "entry_2_points": 0,
+                "entry_2_win": 0,
+                "entry_2_draw": 0,
+                "entry_2_loss": 0,
+                "entry_2_total": 0,
+                "is_knockout": true,
+                "league": 3236113,
+                "winner": null,
+                "seed_value": null,
+                "event": 38,
+                "tiebreak": null,
+                "is_bye": false,
+                "knockout_name": "Final"
+              },
+              {
                 "id": 140751420,
                 "entry_1_entry": 1817867,
                 "entry_1_name": "Crash Test Dummies",
@@ -4563,7 +4704,7 @@
                 "entry_2_total": 0,
                 "is_knockout": true,
                 "league": 3236113,
-                "winner": null,
+                "winner": 5873477,
                 "seed_value": null,
                 "event": 37,
                 "tiebreak": null,
@@ -4590,7 +4731,7 @@
                 "entry_2_total": 0,
                 "is_knockout": true,
                 "league": 3236113,
-                "winner": null,
+                "winner": 5872206,
                 "seed_value": null,
                 "event": 37,
                 "tiebreak": null,
@@ -5060,10 +5201,30 @@
         },
         "matches": [
           {
+            "id": 143754327,
+            "event": 38,
+            "isBye": false,
+            "winner": null,
+            "knockoutName": "Final",
+            "tiebreak": null,
+            "entry1": {
+              "entryId": 4728998,
+              "entryName": "LevysHairDresser",
+              "playerName": "Braxton Scholz",
+              "points": 0
+            },
+            "entry2": {
+              "entryId": 1169120,
+              "entryName": "VardyParty30",
+              "playerName": "Evan Thompson",
+              "points": 0
+            }
+          },
+          {
             "id": 140752098,
             "event": 37,
             "isBye": false,
-            "winner": null,
+            "winner": 1169120,
             "knockoutName": "Semi-final",
             "tiebreak": null,
             "entry1": {
@@ -5083,7 +5244,7 @@
             "id": 140752099,
             "event": 37,
             "isBye": false,
-            "winner": null,
+            "winner": 4728998,
             "knockoutName": "Semi-final",
             "tiebreak": null,
             "entry1": {
@@ -5346,6 +5507,33 @@
             "page": 1,
             "results": [
               {
+                "id": 143754327,
+                "entry_1_entry": 4728998,
+                "entry_1_name": "LevysHairDresser",
+                "entry_1_player_name": "Braxton Scholz",
+                "entry_1_points": 0,
+                "entry_1_win": 0,
+                "entry_1_draw": 0,
+                "entry_1_loss": 0,
+                "entry_1_total": 0,
+                "entry_2_entry": 1169120,
+                "entry_2_name": "VardyParty30",
+                "entry_2_player_name": "Evan Thompson",
+                "entry_2_points": 0,
+                "entry_2_win": 0,
+                "entry_2_draw": 0,
+                "entry_2_loss": 0,
+                "entry_2_total": 0,
+                "is_knockout": true,
+                "league": 3236162,
+                "winner": null,
+                "seed_value": null,
+                "event": 38,
+                "tiebreak": null,
+                "is_bye": false,
+                "knockout_name": "Final"
+              },
+              {
                 "id": 140752098,
                 "entry_1_entry": 1169120,
                 "entry_1_name": "VardyParty30",
@@ -5365,7 +5553,7 @@
                 "entry_2_total": 0,
                 "is_knockout": true,
                 "league": 3236162,
-                "winner": null,
+                "winner": 1169120,
                 "seed_value": null,
                 "event": 37,
                 "tiebreak": null,
@@ -5392,7 +5580,7 @@
                 "entry_2_total": 0,
                 "is_knockout": true,
                 "league": 3236162,
-                "winner": null,
+                "winner": 4728998,
                 "seed_value": null,
                 "event": 37,
                 "tiebreak": null,
@@ -190356,7 +190544,7 @@
       "deadlineTime": "2026-05-15T17:30:00Z",
       "isCurrent": true,
       "isNext": false,
-      "isFinished": false
+      "isFinished": true
     },
     {
       "id": 38,
