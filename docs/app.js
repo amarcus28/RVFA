@@ -614,6 +614,12 @@ function sumPointsInGameweekRange(manager, range, throughEventId = null) {
   return counted > 0 ? total : null;
 }
 
+function motmRowHasEntryId(row) {
+  const raw = row?.entryId != null && row.entryId !== "" ? Number(row.entryId) : null;
+
+  return raw != null && !Number.isNaN(raw);
+}
+
 function findMotmPeriodForCurrentGameweek(winners, currentGw) {
   if (!Number.isFinite(currentGw)) {
     return null;
@@ -630,6 +636,7 @@ function findMotmPeriodForCurrentGameweek(winners, currentGw) {
       month: row.month,
       gameweeks: row.gameweeks,
       range,
+      row,
     };
   }
 
@@ -895,11 +902,7 @@ function renderMotmWinnersTable(leagueKey, data, motm) {
   }
 
   const winners = Array.isArray(motm.winners) ? motm.winners : [];
-  const withEntry = winners.filter((row) => {
-    const raw = row.entryId != null && row.entryId !== "" ? Number(row.entryId) : null;
-
-    return raw != null && !Number.isNaN(raw);
-  });
+  const withEntry = winners.filter((row) => motmRowHasEntryId(row));
   const seasonPart = motm.season ? `${motm.season}` : "";
   const namePart = motm.divisionName ?? "";
   status.textContent = [seasonPart, namePart].filter(Boolean).join(" · ");
@@ -958,11 +961,28 @@ function renderMotmLiveLeaders(league, data, motm) {
   }
 
   const period = findMotmPeriodForCurrentGameweek(winners, currentGw);
+  const liveSection = liveStatus.closest(".motm-live");
 
   if (!period) {
+    if (liveSection) {
+      liveSection.hidden = false;
+    }
+
     liveStatus.textContent = "";
     liveBody.innerHTML = `<tr><td colspan="4" class="empty-state">No MOTM month in <code>docs/data/motm/</code> covers gameweek ${escapeHtml(String(currentGw))}.</td></tr>`;
     return;
+  }
+
+  if (motmRowHasEntryId(period.row)) {
+    if (liveSection) {
+      liveSection.hidden = true;
+    }
+
+    return;
+  }
+
+  if (liveSection) {
+    liveSection.hidden = false;
   }
 
   liveStatus.textContent = [
@@ -1081,6 +1101,66 @@ const CUP_PRIZE_CAPTION = {
 const PREMIER_LEAGUE_STANDINGS_PRIZE_CAPTION =
   "Season prizes: $414 (1st), $207 (2nd), $69 (3rd)";
 
+function cupWinnerEntry(match) {
+  if (!match) {
+    return null;
+  }
+
+  const winnerId = match.winner != null ? Number(match.winner) : null;
+
+  if (winnerId != null && !Number.isNaN(winnerId)) {
+    if (match.entry1?.entryId === winnerId) {
+      return match.entry1;
+    }
+
+    if (match.entry2?.entryId === winnerId) {
+      return match.entry2;
+    }
+  }
+
+  const points1 = match.entry1?.points;
+  const points2 = match.entry2?.points;
+
+  if (points1 != null && points2 != null && points1 !== points2) {
+    return points1 > points2 ? match.entry1 : match.entry2;
+  }
+
+  return null;
+}
+
+function cupMatchTeamCell(entry, cellClass, isWinner) {
+  const winnerClass = isWinner ? " cup-td-winner" : "";
+  const managerLine =
+    isWinner && entry.playerName
+      ? `<span class="cup-match-winner-manager">${escapeHtml(entry.playerName)}</span>`
+      : "";
+  const badge = isWinner ? '<span class="cup-match-winner-badge">Winner</span>' : "";
+
+  return `<td class="${cellClass}${winnerClass}">${teamLink(entry.entryId, entry.entryName)}${managerLine}${badge}</td>`;
+}
+
+function cupMatchRowHtml(match, { includeLeagueName }) {
+  const isFinal = /^final$/i.test(match.knockoutName ?? "");
+  const winnerEntry = isFinal ? cupWinnerEntry(match) : null;
+  const winnerId = winnerEntry?.entryId ?? null;
+  const entry1IsWinner = winnerId != null && match.entry1.entryId === winnerId;
+  const entry2IsWinner = winnerId != null && match.entry2.entryId === winnerId;
+
+  return `
+    <tr${isFinal && winnerId != null ? ' class="cup-final-row"' : ""}>
+      ${
+        includeLeagueName
+          ? `<td class="cup-td-league">${escapeHtml(abbreviateLeagueLabel(match.leagueName))}</td>`
+          : ""
+      }
+      <td class="cup-td-gw">${match.event != null ? formatCount(match.event) : "-"}</td>
+      ${cupMatchTeamCell(match.entry1, "cup-td-t1", entry1IsWinner)}
+      <td class="cup-td-score">${formatCount(match.entry1.points, "-")} – ${formatCount(match.entry2.points, "-")}</td>
+      ${cupMatchTeamCell(match.entry2, "cup-td-t2", entry2IsWinner)}
+    </tr>
+  `;
+}
+
 function renderCup(cups, { includeLeagueName = false, prizeCaption = null } = {}) {
   const status = document.querySelector("#cup-status");
   const container = document.querySelector("#cup-matchups");
@@ -1111,7 +1191,6 @@ function renderCup(cups, { includeLeagueName = false, prizeCaption = null } = {}
     return;
   }
 
-  const rounds = groupMatchesByRound(matches);
   const colCount = includeLeagueName ? 5 : 4;
 
   const theadCells = [
@@ -1126,31 +1205,31 @@ function renderCup(cups, { includeLeagueName = false, prizeCaption = null } = {}
     .filter(Boolean)
     .join("");
 
-  const bodyRows = rounds.flatMap(([roundName, roundMatches]) => {
-    const titleRow = `
+  const bodyRows = availableCups.flatMap(({ leagueName, cup }) => {
+    const cupMatches = (cup.matches ?? []).map((match) => ({
+      ...match,
+      leagueName,
+    }));
+
+    if (!cupMatches.length) {
+      return [];
+    }
+
+    const rounds = groupMatchesByRound(cupMatches);
+    const roundRows = rounds.flatMap(([roundName, roundMatches]) => {
+      const titleRow = `
         <tr class="cup-round-label">
           <td colspan="${colCount}">
             <h3 class="cup-round-heading">${escapeHtml(roundName)}</h3>
           </td>
         </tr>`;
 
-    const matchRows = roundMatches.map(
-      (match) => `
-                      <tr>
-                        ${
-                          includeLeagueName
-                            ? `<td class="cup-td-league">${escapeHtml(abbreviateLeagueLabel(match.leagueName))}</td>`
-                            : ""
-                        }
-                        <td class="cup-td-gw">${match.event != null ? formatCount(match.event) : "-"}</td>
-                        <td class="cup-td-t1">${teamLink(match.entry1.entryId, match.entry1.entryName)}</td>
-                        <td class="cup-td-score">${formatCount(match.entry1.points, "-")} – ${formatCount(match.entry2.points, "-")}</td>
-                        <td class="cup-td-t2">${teamLink(match.entry2.entryId, match.entry2.entryName)}</td>
-                      </tr>
-                    `,
-    );
+      const matchRows = roundMatches.map((match) => cupMatchRowHtml(match, { includeLeagueName }));
 
-    return [titleRow, ...matchRows];
+      return [titleRow, ...matchRows];
+    });
+
+    return roundRows;
   });
 
   const captionHtml = prizeCaption
@@ -1265,8 +1344,14 @@ function standingsRowClass(league, team) {
     }
   }
 
-  if (league.key === "championship" && rank <= 2) {
-    return "zone-promotion";
+  if (league.key === "championship") {
+    if (rank === 1) {
+      return "zone-gold";
+    }
+
+    if (rank === 2) {
+      return "zone-silver";
+    }
   }
 
   return "";

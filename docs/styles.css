@@ -672,6 +672,33 @@ caption.standings-prize-caption {
   text-align: left;
 }
 
+.cup-final-row .cup-td-winner {
+  background: rgba(250, 204, 21, 0.22);
+}
+
+.cup-match-winner-manager {
+  display: block;
+  margin-top: 4px;
+  color: #fde68a;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.cup-match-winner-badge {
+  display: inline-block;
+  margin-top: 6px;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fde68a;
+  background: rgba(250, 204, 21, 0.2);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
 .motm-live {
   margin-top: 28px;
 }
