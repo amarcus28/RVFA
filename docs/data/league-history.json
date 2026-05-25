@@ -7,12 +7,12 @@
       "seasons": [
         {
           "season": "2025/26",
-          "premierLeague": null,
-          "championship": null,
+          "premierLeague": "Kade Flitton",
+          "championship": "Evan Thompson",
           "cups": {
-            "rvfa": null,
-            "premierLeague": null,
-            "championship": null
+            "rvfa": "Ryan Hall",
+            "premierLeague": "Reece Coetzee",
+            "championship": "Evan Thompson"
           }
         }
       ]
