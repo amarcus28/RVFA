@@ -9,6 +9,14 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+body.is-app-loading .site-main {
+  visibility: hidden;
+}
+
 body {
   margin: 0;
 }
@@ -268,8 +276,56 @@ h2 {
 }
 
 .hero p:last-child,
-.section-heading p {
+.section-heading p,
+.hero-meta #generated-at,
+.hero-meta .manager-meta {
   color: #94a3b8;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.hero-meta #generated-at,
+.hero-meta .manager-meta {
+  margin: 0;
+}
+
+.season-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.season-select-label {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.season-select select {
+  min-width: 7.5rem;
+  padding: 6px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font: inherit;
+  font-weight: 600;
+}
+
+.season-select select:not(:disabled):empty {
+  visibility: hidden;
+}
+
+.season-select select:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 .card {
@@ -897,6 +953,10 @@ caption.standings-prize-caption {
   font-size: 0.82rem;
   color: #e2e8f0;
   pointer-events: none;
+}
+
+.manager-chart-tooltip:not([hidden]) {
+  display: block;
 }
 
 .manager-chart-tooltip-title {

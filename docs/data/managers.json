@@ -1,0 +1,221 @@
+{
+  "_readme": "Stable person records for RVFA managers. Fetch still keys each season by that year's FPL entry ID. Fill seasons.<year>.entryId when someone uses a new team; team names are optional notes and come from season data at render time. Links also fall back to a unique player-name match if the new ID is not filled in yet.",
+  "managers": [
+    {
+      "id": "adam-marcus",
+      "name": "Adam Marcus",
+      "seasons": {
+        "2025-26": { "entryId": 530268 },
+        "2026-27": { "entryId": 425156 }
+      }
+    },
+    {
+      "id": "alex-lowman",
+      "name": "Alex Lowman",
+      "seasons": {
+        "2025-26": { "entryId": 582309 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "andrew-griffith",
+      "name": "Andrew Griffith",
+      "seasons": {
+        "2025-26": { "entryId": 3119127 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "annan-lu",
+      "name": "Annan Lu",
+      "seasons": {
+        "2025-26": { "entryId": 4337010 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "braxton-scholz",
+      "name": "Braxton Scholz",
+      "seasons": {
+        "2025-26": { "entryId": 4728998 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "cameron-burke",
+      "name": "Cameron Burke",
+      "seasons": {
+        "2025-26": { "entryId": 8049898 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "evan-thompson",
+      "name": "Evan Thompson",
+      "seasons": {
+        "2025-26": { "entryId": 1169120 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "gabe-conway",
+      "name": "Gabe Conway",
+      "seasons": {
+        "2025-26": { "entryId": 3025473 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "jack-sanchez",
+      "name": "Jack Sanchez",
+      "seasons": {
+        "2025-26": { "entryId": 7572948 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "jacob-marcus",
+      "name": "Jacob Marcus",
+      "seasons": {
+        "2025-26": { "entryId": 2428910 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "jamie-corzo",
+      "name": "Jamie Corzo",
+      "seasons": {
+        "2025-26": { "entryId": 2494993 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "jared-fix",
+      "name": "Jared Fix",
+      "seasons": {
+        "2025-26": { "entryId": 8045869 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "joe-gates",
+      "name": "Joe Gates",
+      "seasons": {
+        "2025-26": { "entryId": 738450 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "jyn-benko",
+      "name": "Jyn Benko",
+      "seasons": {
+        "2025-26": { "entryId": 1236448 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "kade-flitton",
+      "name": "Kade Flitton",
+      "seasons": {
+        "2025-26": { "entryId": 6897611 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "leo-peschio",
+      "name": "Leo Peschio",
+      "seasons": {
+        "2025-26": { "entryId": 3110937 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "lloyd-scholz",
+      "name": "Lloyd Scholz",
+      "seasons": {
+        "2025-26": { "entryId": 5874722 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "mitchell-broughton",
+      "name": "Mitchell Broughton",
+      "seasons": {
+        "2025-26": { "entryId": 785846 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "mitchell-marcus",
+      "name": "Mitchell Marcus",
+      "seasons": {
+        "2025-26": { "entryId": 3955023 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "reece-coetzee",
+      "name": "Reece Coetzee",
+      "seasons": {
+        "2025-26": { "entryId": 5872206 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "rick-marcus",
+      "name": "Rick Marcus",
+      "seasons": {
+        "2025-26": { "entryId": 1817867 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "robert-miller",
+      "name": "Robert Miller",
+      "seasons": {
+        "2025-26": { "entryId": 4463887 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "ryan-hall",
+      "name": "Ryan Hall",
+      "seasons": {
+        "2025-26": { "entryId": 1162261 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "ryan-oneill",
+      "name": "Ryan ONeill",
+      "seasons": {
+        "2025-26": { "entryId": 3114220 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "sam-bacon",
+      "name": "Sam Bacon",
+      "seasons": {
+        "2025-26": { "entryId": 6847293 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "seamus-magee",
+      "name": "Seamus Magee",
+      "seasons": {
+        "2025-26": { "entryId": 5873477 },
+        "2026-27": { "entryId": null }
+      }
+    },
+    {
+      "id": "wes-scholz",
+      "name": "Wes Scholz",
+      "seasons": {
+        "2025-26": { "entryId": 5873394 },
+        "2026-27": { "entryId": null }
+      }
+    }
+  ]
+}

@@ -1,6 +1,32 @@
 {
-  "currentSeason": "2025-26",
+  "currentSeason": "2026-27",
   "seasons": [
+    {
+      "key": "2026-27",
+      "name": "2026/27",
+      "leagues": {
+        "rvfa": {
+          "key": "rvfa",
+          "name": "RVFA",
+          "leagueId": 345678,
+          "includeCup": true
+        },
+        "divisions": [
+          {
+            "key": "premier-league",
+            "name": "Premier League",
+            "leagueId": 123456,
+            "includeCup": true
+          },
+          {
+            "key": "championship",
+            "name": "Championship",
+            "leagueId": 234567,
+            "includeCup": true
+          }
+        ]
+      }
+    },
     {
       "key": "2025-26",
       "name": "2025/26",

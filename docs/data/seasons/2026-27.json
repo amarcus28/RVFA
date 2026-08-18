@@ -1,0 +1,404 @@
+{
+  "generatedAt": "2026-08-18T06:47:04.900Z",
+  "season": "2026-27",
+  "seasonName": "2026/27",
+  "currentGameweek": null,
+  "totalPlayers": 5507533,
+  "playerLookup": {},
+  "rvfaLeague": {
+    "key": "rvfa",
+    "name": "RVFA",
+    "leagueId": 336725,
+    "standings": [],
+    "cup": {
+      "available": false,
+      "status": {
+        "qualifying_league": 336725,
+        "qualifying_method": "e",
+        "draw_type": "r",
+        "league": null,
+        "qualification_event": 33,
+        "qualification_numbers": 32,
+        "name": "The RVFA Cup",
+        "has_byes": true,
+        "is_large": false,
+        "pulse_article_id": null
+      },
+      "matches": [],
+      "rawPages": []
+    }
+  },
+  "cup": {
+    "available": false,
+    "status": {
+      "qualifying_league": 336725,
+      "qualifying_method": "e",
+      "draw_type": "r",
+      "league": null,
+      "qualification_event": 33,
+      "qualification_numbers": 32,
+      "name": "The RVFA Cup",
+      "has_byes": true,
+      "is_large": false,
+      "pulse_article_id": null
+    },
+    "matches": [],
+    "rawPages": []
+  },
+  "divisions": [
+    {
+      "key": "premier-league",
+      "name": "Premier League",
+      "leagueId": 336726,
+      "standings": [],
+      "cup": {
+        "available": false,
+        "status": {
+          "qualifying_league": 336726,
+          "qualifying_method": "e",
+          "draw_type": "r",
+          "league": null,
+          "qualification_event": 34,
+          "qualification_numbers": 16,
+          "name": "RVFA Premier League Cup",
+          "has_byes": true,
+          "is_large": false,
+          "pulse_article_id": null
+        },
+        "matches": [],
+        "rawPages": []
+      }
+    },
+    {
+      "key": "championship",
+      "name": "Championship",
+      "leagueId": 338016,
+      "standings": [],
+      "cup": {
+        "available": false,
+        "status": {
+          "qualifying_league": 338016,
+          "qualifying_method": "e",
+          "draw_type": "r",
+          "league": null,
+          "qualification_event": 34,
+          "qualification_numbers": 16,
+          "name": "RVFA Championship Cup",
+          "has_byes": true,
+          "is_large": false,
+          "pulse_article_id": null
+        },
+        "matches": [],
+        "rawPages": []
+      }
+    }
+  ],
+  "combinedStandings": [],
+  "managers": [],
+  "gameweeks": [
+    {
+      "id": 1,
+      "name": "Gameweek 1",
+      "deadlineTime": "2026-08-21T17:30:00Z",
+      "isCurrent": false,
+      "isNext": true,
+      "isFinished": false
+    },
+    {
+      "id": 2,
+      "name": "Gameweek 2",
+      "deadlineTime": "2026-08-28T17:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 3,
+      "name": "Gameweek 3",
+      "deadlineTime": "2026-09-04T17:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 4,
+      "name": "Gameweek 4",
+      "deadlineTime": "2026-09-12T12:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 5,
+      "name": "Gameweek 5",
+      "deadlineTime": "2026-09-18T17:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 6,
+      "name": "Gameweek 6",
+      "deadlineTime": "2026-10-10T10:00:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 7,
+      "name": "Gameweek 7",
+      "deadlineTime": "2026-10-17T10:00:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 8,
+      "name": "Gameweek 8",
+      "deadlineTime": "2026-10-23T17:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 9,
+      "name": "Gameweek 9",
+      "deadlineTime": "2026-10-31T11:00:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 10,
+      "name": "Gameweek 10",
+      "deadlineTime": "2026-11-07T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 11,
+      "name": "Gameweek 11",
+      "deadlineTime": "2026-11-21T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 12,
+      "name": "Gameweek 12",
+      "deadlineTime": "2026-11-28T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 13,
+      "name": "Gameweek 13",
+      "deadlineTime": "2026-12-02T18:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 14,
+      "name": "Gameweek 14",
+      "deadlineTime": "2026-12-05T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 15,
+      "name": "Gameweek 15",
+      "deadlineTime": "2026-12-12T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 16,
+      "name": "Gameweek 16",
+      "deadlineTime": "2026-12-19T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 17,
+      "name": "Gameweek 17",
+      "deadlineTime": "2026-12-26T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 18,
+      "name": "Gameweek 18",
+      "deadlineTime": "2026-12-30T18:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 19,
+      "name": "Gameweek 19",
+      "deadlineTime": "2027-01-02T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 20,
+      "name": "Gameweek 20",
+      "deadlineTime": "2027-01-06T18:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 21,
+      "name": "Gameweek 21",
+      "deadlineTime": "2027-01-16T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 22,
+      "name": "Gameweek 22",
+      "deadlineTime": "2027-01-23T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 23,
+      "name": "Gameweek 23",
+      "deadlineTime": "2027-01-30T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 24,
+      "name": "Gameweek 24",
+      "deadlineTime": "2027-02-06T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 25,
+      "name": "Gameweek 25",
+      "deadlineTime": "2027-02-10T18:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 26,
+      "name": "Gameweek 26",
+      "deadlineTime": "2027-02-20T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 27,
+      "name": "Gameweek 27",
+      "deadlineTime": "2027-02-27T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 28,
+      "name": "Gameweek 28",
+      "deadlineTime": "2027-03-03T18:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 29,
+      "name": "Gameweek 29",
+      "deadlineTime": "2027-03-13T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 30,
+      "name": "Gameweek 30",
+      "deadlineTime": "2027-03-20T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 31,
+      "name": "Gameweek 31",
+      "deadlineTime": "2027-04-10T12:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 32,
+      "name": "Gameweek 32",
+      "deadlineTime": "2027-04-17T12:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 33,
+      "name": "Gameweek 33",
+      "deadlineTime": "2027-04-24T12:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 34,
+      "name": "Gameweek 34",
+      "deadlineTime": "2027-05-01T12:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 35,
+      "name": "Gameweek 35",
+      "deadlineTime": "2027-05-08T12:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 36,
+      "name": "Gameweek 36",
+      "deadlineTime": "2027-05-15T12:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 37,
+      "name": "Gameweek 37",
+      "deadlineTime": "2027-05-23T12:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    },
+    {
+      "id": 38,
+      "name": "Gameweek 38",
+      "deadlineTime": "2027-05-30T13:30:00Z",
+      "isCurrent": false,
+      "isNext": false,
+      "isFinished": false
+    }
+  ]
+}

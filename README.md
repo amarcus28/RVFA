@@ -27,11 +27,11 @@ cp rvfa.config.example.json rvfa.config.json
 
 ```json
 {
-  "currentSeason": "2025-26",
+  "currentSeason": "2026-27",
   "seasons": [
     {
-      "key": "2025-26",
-      "name": "2025/26",
+      "key": "2026-27",
+      "name": "2026/27",
       "leagues": {
         "rvfa": {
           "key": "rvfa",
@@ -65,15 +65,23 @@ cp rvfa.config.example.json rvfa.config.json
 npm run fetch:data
 ```
 
-The fetch script defaults to `currentSeason`. It writes season-specific data to `docs/data/seasons/<season>.json`, updates `docs/data/manifest.json`, and writes the current season to `docs/data/rvfa.json` for the static site (only when the fetched season matches `currentSeason`). After every fetch it also writes **`data/roster.json`** for local copy/paste (gitignored; not part of GitHub Pages). See `data/roster.example.json` for the shape.
+The fetch script defaults to `currentSeason`. It writes **only** `docs/data/seasons/<season>.json` and merges that season into `docs/data/manifest.json`. It never deletes other season files, and it refuses to overwrite an archived (non-current) season unless you pass `--force`. The static site reads the manifest and season files; league, overall, and manager pages include a season dropdown that defaults to `currentSeason`.
+
+After every fetch it also writes **`data/roster.json`** for local copy/paste (gitignored; not part of GitHub Pages). See `data/roster.example.json` for the shape.
 
 You can fetch an explicitly configured season with:
 
 ```sh
-npm run fetch:data -- 2025-26
+npm run fetch:data -- 2026-27
 ```
 
-The current data file includes:
+Replacing an archived season file requires an explicit override:
+
+```sh
+npm run fetch:data -- 2025-26 --force
+```
+
+The current season data file includes:
 
 - consolidated RVFA standings
 - division standings from each configured FPL classic league
@@ -84,7 +92,9 @@ The current data file includes:
 - transfer hits by gameweek
 - picks and automatic substitutions for each started gameweek
 
-Past seasons can stay in `docs/data/seasons/` after they finish. When a new FPL season starts, add a new season entry, set `currentSeason` to the new key, and keep the old season data untouched.
+Past seasons stay in `docs/data/seasons/` and remain listed in `docs/data/manifest.json`. When a new FPL season starts, add a new season entry, set `currentSeason` to the new key, and leave the previous season file untouched. Fetch will not run until that new season has positive FPL classic league IDs in `rvfa.config.json`.
+
+Managers are joined across seasons in `docs/data/managers.json`. Each person has a stable `id` and a per-season FPL `entryId`. Last season is already filled in; set `seasons.2026-27.entryId` when someone uses a new team. If the FPL manager name still matches uniquely, the site can link them before that ID is filled in.
 
 ## Preview The Site
 

@@ -1,7 +1,16 @@
-const dataUrl = "./data/rvfa.json";
+const dataManifestUrl = "./data/manifest.json";
+const managerIdentitiesUrl = "./data/managers.json";
 const leagueUpdatesManifestUrl = "./data/league_updates/updates.json";
 const leagueUpdatesBaseUrl = "./data/league_updates/";
 const leagueHistoryUrl = "./data/league-history.json";
+
+const seasonContext = {
+  currentSeason: null,
+  selectedSeason: null,
+  seasons: [],
+  identities: [],
+  data: null,
+};
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => {
@@ -128,8 +137,8 @@ function markdownToHtml(markdown) {
   return html.join("");
 }
 
-/** Instant when squads lock: May 24, 2026 at 6:30am US Pacific (PDT). */
-const GW_DEADLINE_MS = Date.UTC(2026, 4, 24, 13, 30, 0);
+/** Instant when squads lock: August 21, 2026 at 18:30 BST (17:30 UTC). */
+const GW_DEADLINE_MS = Date.parse("2026-08-21T17:30:00Z");
 
 function formatDeadlineInLocalTime(ms) {
   return new Intl.DateTimeFormat(undefined, {
@@ -818,8 +827,267 @@ function managerChartChipAccent(chip) {
   return byChip[key] ?? "#38bdf8";
 }
 
+function seasonFileUrl(entry) {
+  const relative = String(entry?.path ?? "").replace(/^\.\//, "");
+
+  return `./data/${relative}`;
+}
+
+async function loadDataManifest() {
+  const response = await fetch(dataManifestUrl, { cache: "no-cache" });
+
+  if (!response.ok) {
+    throw new Error(`Could not fetch ${dataManifestUrl}: ${response.status} ${response.statusText}`);
+  }
+
+  const manifest = await response.json();
+  const seasons = Array.isArray(manifest.seasons) ? manifest.seasons.filter((season) => season?.key) : [];
+
+  return {
+    currentSeason: manifest.currentSeason ?? seasons[0]?.key ?? null,
+    seasons,
+  };
+}
+
+function resolveSelectedSeasonKey(manifest, { allowQuery = true } = {}) {
+  const requested = allowQuery ? new URLSearchParams(window.location.search).get("season") : null;
+
+  if (requested && manifest.seasons.some((season) => season.key === requested)) {
+    return requested;
+  }
+
+  if (manifest.currentSeason && manifest.seasons.some((season) => season.key === manifest.currentSeason)) {
+    return manifest.currentSeason;
+  }
+
+  return manifest.seasons[0]?.key ?? null;
+}
+
+async function loadSeasonData(manifest, seasonKey) {
+  const entry = manifest.seasons.find((season) => season.key === seasonKey);
+
+  if (!entry) {
+    throw new Error(`Season ${seasonKey} is not listed in the data manifest.`);
+  }
+
+  const url = seasonFileUrl(entry);
+  const response = await fetch(url, { cache: "no-cache" });
+
+  if (!response.ok) {
+    throw new Error(`Could not fetch ${url}: ${response.status} ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+function setSeasonContext(manifest, selectedSeason, { identities = [], data = null } = {}) {
+  seasonContext.currentSeason = manifest.currentSeason;
+  seasonContext.selectedSeason = selectedSeason;
+  seasonContext.seasons = manifest.seasons;
+  seasonContext.identities = identities;
+  seasonContext.data = data;
+}
+
+function normalizePersonName(value) {
+  return String(value ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function identitySeasonEntryId(identity, seasonKey) {
+  const raw = identity?.seasons?.[seasonKey]?.entryId;
+
+  if (raw == null || raw === "") {
+    return null;
+  }
+
+  const id = Number(raw);
+
+  return Number.isFinite(id) && id > 0 ? id : null;
+}
+
+function findIdentityById(slug) {
+  if (!slug) {
+    return null;
+  }
+
+  return seasonContext.identities.find((person) => person.id === slug) ?? null;
+}
+
+function findIdentityByEntryId(entryId, seasonKey = null) {
+  const id = Number(entryId);
+
+  if (!Number.isFinite(id) || id <= 0) {
+    return null;
+  }
+
+  return (
+    seasonContext.identities.find((person) => {
+      const seasons = person.seasons ?? {};
+
+      if (seasonKey) {
+        return identitySeasonEntryId(person, seasonKey) === id;
+      }
+
+      return Object.keys(seasons).some((key) => identitySeasonEntryId(person, key) === id);
+    }) ?? null
+  );
+}
+
+function findUniqueIdentityByName(playerName) {
+  const needle = normalizePersonName(playerName);
+
+  if (!needle) {
+    return null;
+  }
+
+  const matches = seasonContext.identities.filter((person) => normalizePersonName(person.name) === needle);
+
+  return matches.length === 1 ? matches[0] : null;
+}
+
+function findStandingByPlayerName(data, playerName) {
+  const needle = normalizePersonName(playerName);
+
+  if (!needle || !data) {
+    return null;
+  }
+
+  const standings = [
+    ...(data.rvfaLeague?.standings ?? []),
+    ...(data.divisions ?? []).flatMap((division) => division.standings ?? []),
+  ];
+  const matches = [];
+  const seen = new Set();
+
+  for (const row of standings) {
+    if (row?.entryId == null || seen.has(row.entryId)) {
+      continue;
+    }
+
+    seen.add(row.entryId);
+
+    if (normalizePersonName(row.playerName) === needle) {
+      matches.push(row);
+    }
+  }
+
+  return matches.length === 1 ? matches[0] : null;
+}
+
+function findIdentityForEntry(entryId) {
+  const byId =
+    findIdentityByEntryId(entryId, seasonContext.selectedSeason) ?? findIdentityByEntryId(entryId);
+
+  if (byId || !seasonContext.data) {
+    return byId;
+  }
+
+  return findUniqueIdentityByName(teamForEntry(seasonContext.data, entryId)?.playerName);
+}
+
+function resolveEntryIdForIdentity(identity, data, seasonKey) {
+  const mapped = identitySeasonEntryId(identity, seasonKey);
+
+  if (mapped != null) {
+    return mapped;
+  }
+
+  const standing = findStandingByPlayerName(data, identity.name);
+
+  return standing?.entryId ?? null;
+}
+
+function identitySeasonKeys(identity, manifest) {
+  const keys = new Set();
+
+  if (manifest.currentSeason) {
+    keys.add(manifest.currentSeason);
+  }
+
+  for (const [key, season] of Object.entries(identity?.seasons ?? {})) {
+    const id = Number(season?.entryId);
+
+    if (Number.isFinite(id) && id > 0) {
+      keys.add(key);
+    }
+  }
+
+  return manifest.seasons.filter((season) => keys.has(season.key));
+}
+
+async function loadManagerIdentities() {
+  try {
+    const response = await fetch(managerIdentitiesUrl, { cache: "no-cache" });
+
+    if (!response.ok) {
+      return [];
+    }
+
+    const payload = await response.json();
+
+    return Array.isArray(payload.managers) ? payload.managers.filter((person) => person?.id) : [];
+  } catch {
+    return [];
+  }
+}
+
+function finishAppLoading() {
+  document.body.classList.remove("is-app-loading");
+}
+
+function wireSeasonSelect(selectedSeason, { seasons = seasonContext.seasons } = {}) {
+  const select = document.querySelector("#season-select");
+
+  if (!select || !seasons.length) {
+    return;
+  }
+
+  const next = select.cloneNode(false);
+  select.replaceWith(next);
+
+  next.innerHTML = seasons
+    .map((season) => {
+      const selected = season.key === selectedSeason ? " selected" : "";
+
+      return `<option value="${escapeHtml(season.key)}"${selected}>${escapeHtml(season.name ?? season.key)}</option>`;
+    })
+    .join("");
+
+  next.hidden = false;
+  next.addEventListener("change", () => {
+    const url = new URL(window.location.href);
+
+    if (next.value === seasonContext.currentSeason) {
+      url.searchParams.delete("season");
+    } else {
+      url.searchParams.set("season", next.value);
+    }
+
+    document.body.classList.add("is-app-loading");
+    window.location.assign(`${url.pathname}${url.search}${url.hash}`);
+  });
+}
+
 function managerUrl(entryId) {
-  return `./manager.html?id=${encodeURIComponent(entryId)}`;
+  const params = new URLSearchParams();
+  const identity = findIdentityForEntry(entryId);
+
+  if (identity) {
+    params.set("manager", identity.id);
+  } else if (entryId) {
+    params.set("id", String(entryId));
+  }
+
+  if (seasonContext.selectedSeason && seasonContext.selectedSeason !== seasonContext.currentSeason) {
+    params.set("season", seasonContext.selectedSeason);
+  }
+
+  return `./manager.html?${params.toString()}`;
 }
 
 function eventUrl(entryId, eventId) {
@@ -1156,6 +1424,19 @@ async function renderManagerOfTheMonth(leagueKey, league, data) {
     }
 
     const motm = await response.json();
+
+    if (motm.season && data.season && motm.season !== data.season) {
+      status.textContent = data.seasonName ?? data.season;
+      body.innerHTML = '<tr><td colspan="5">No Manager of the Month results yet for this season.</td></tr>';
+
+      if (liveStatus && liveBody) {
+        liveStatus.textContent = "";
+        liveBody.innerHTML = '<tr><td colspan="4" class="empty-state">Season has not started.</td></tr>';
+      }
+
+      return;
+    }
+
     renderMotmWinnersTable(leagueKey, data, motm);
     renderMotmLiveLeaders(league, data, motm);
   } catch (error) {
@@ -1175,7 +1456,7 @@ function renderCombinedStandings(data) {
   }
 
   if (data.combinedStandings.length === 0) {
-    body.innerHTML = '<tr><td colspan="6">Run npm run fetch:data to populate standings.</td></tr>';
+    body.innerHTML = '<tr><td colspan="6">No standings yet for this season.</td></tr>';
     return;
   }
 
@@ -1383,6 +1664,12 @@ function renderLeagueStandings(league, data) {
   }
 
   count.textContent = `${formatCount(league.standings.length)} teams`;
+
+  if (!league.standings.length) {
+    body.innerHTML = '<tr><td colspan="7">No standings yet for this season.</td></tr>';
+    return;
+  }
+
   body.innerHTML = league.standings
     .map((team) => {
       const manager = data.managers.find((candidate) => candidate.id === team.entryId);
@@ -2846,11 +3133,29 @@ function hideManagerDashboard() {
   }
 }
 
-function renderManagerPage(data) {
+function resolveManagerLookup(data) {
   const params = new URLSearchParams(window.location.search);
-  const entryId = Number(params.get("id"));
-  const manager = data.managers.find((candidate) => candidate.id === entryId);
-  const team = teamForEntry(data, entryId);
+  const identity =
+    findIdentityById(params.get("manager")) ??
+    (params.get("id") ? findIdentityForEntry(params.get("id")) : null);
+  const rawId = params.get("id") != null && params.get("id") !== "" ? Number(params.get("id")) : null;
+  let entryId = identity
+    ? resolveEntryIdForIdentity(identity, data, seasonContext.selectedSeason)
+    : Number.isFinite(rawId) && rawId > 0
+      ? rawId
+      : null;
+
+  if (entryId != null && (!Number.isFinite(Number(entryId)) || Number(entryId) <= 0)) {
+    entryId = null;
+  }
+
+  return { identity, entryId };
+}
+
+function renderManagerPage(data) {
+  const { identity, entryId } = resolveManagerLookup(data);
+  const manager = entryId != null ? data.managers.find((candidate) => candidate.id === entryId) : null;
+  const team = entryId != null ? teamForEntry(data, entryId) : null;
   const name = document.querySelector("#manager-name");
   const summary = document.querySelector("#manager-summary");
   const body = document.querySelector("#manager-gameweeks");
@@ -2860,8 +3165,19 @@ function renderManagerPage(data) {
   }
 
   if (!manager || !team) {
-    name.textContent = "Manager Not Found";
-    summary.textContent = "Check the manager link and try again.";
+    const seasonLabel = data.seasonName ?? seasonContext.selectedSeason ?? "this season";
+    const mappedId = identity ? identitySeasonEntryId(identity, seasonContext.selectedSeason) : null;
+
+    name.textContent = identity?.name ?? "Manager Not Found";
+
+    if (identity && mappedId != null) {
+      summary.textContent = `${seasonLabel} has no league snapshot yet for team ${formatCount(mappedId)}. The ID is saved; data will show after a fetch once the FPL leagues have teams.`;
+    } else if (identity) {
+      summary.textContent = `No FPL team ID mapped for ${seasonLabel} yet. Add it in docs/data/managers.json.`;
+    } else {
+      summary.textContent = "Check the manager link and try again.";
+    }
+
     body.innerHTML = '<tr><td colspan="7">No manager data found.</td></tr>';
     hideManagerDashboard();
 
@@ -2869,7 +3185,7 @@ function renderManagerPage(data) {
   }
 
   name.textContent = team.entryName;
-  summary.textContent = `${team.playerName} · ${divisionLabels(data, manager.divisions).join(", ") || "RVFA"}`;
+  summary.textContent = `${identity?.name ?? team.playerName} · ${divisionLabels(data, manager.divisions).join(", ") || "RVFA"}`;
 
   initManagerDashboard(manager, data, team);
   const openingFtByGameweek = rvfaOpeningFreeTransfersByGameweek(manager);
@@ -2922,15 +3238,35 @@ async function main() {
 
   if (page === "history") {
     await renderLeagueHistoryPage();
+    finishAppLoading();
     return;
   }
 
-  const response = await fetch(dataUrl, { cache: "no-cache" });
-  if (!response.ok) {
-    throw new Error(`Could not fetch ${dataUrl}: ${response.status} ${response.statusText}`);
+  const manifest = await loadDataManifest();
+  const identities = await loadManagerIdentities();
+  const allowQuery = page === "overall" || page === "league" || page === "manager";
+  const selectedSeason = resolveSelectedSeasonKey(manifest, { allowQuery });
+
+  if (!selectedSeason) {
+    throw new Error("No seasons listed in the data manifest.");
   }
 
-  const data = await response.json();
+  setSeasonContext(manifest, selectedSeason, { identities });
+
+  if (page === "manager") {
+    const params = new URLSearchParams(window.location.search);
+    const identity =
+      findIdentityById(params.get("manager")) ??
+      (params.get("id") ? findIdentityByEntryId(params.get("id")) : null);
+    const seasonOptions = identity ? identitySeasonKeys(identity, manifest) : manifest.seasons;
+
+    wireSeasonSelect(selectedSeason, { seasons: seasonOptions.length ? seasonOptions : manifest.seasons });
+  } else {
+    wireSeasonSelect(selectedSeason);
+  }
+
+  const data = await loadSeasonData(manifest, selectedSeason);
+  seasonContext.data = data;
 
   setGeneratedAt(data);
 
@@ -2938,6 +3274,7 @@ async function main() {
     startGameweekDeadlineCountdown();
     renderManagerOfTheWeekHome(data);
     await renderHomePage();
+    finishAppLoading();
     return;
   }
 
@@ -2952,6 +3289,7 @@ async function main() {
       ],
       { includeLeagueName: false, prizeCaption: CUP_PRIZE_CAPTION.overall },
     );
+    finishAppLoading();
     return;
   }
 
@@ -2969,15 +3307,18 @@ async function main() {
       prizeCaption: CUP_PRIZE_CAPTION[leagueKey] ?? null,
     });
     await renderManagerOfTheMonth(leagueKey, league, data);
+    finishAppLoading();
     return;
   }
 
   if (page === "manager") {
     renderManagerPage(data);
+    finishAppLoading();
   }
 }
 
 main().catch((error) => {
+  finishAppLoading();
   const statusElement =
     document.querySelector("#generated-at") ??
     document.querySelector("#league-count") ??

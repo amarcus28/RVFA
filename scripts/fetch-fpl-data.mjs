@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import path from "node:path";
 import process from "node:process";
@@ -6,7 +6,6 @@ import { promisify } from "node:util";
 
 const FPL_BASE_URL = "https://fantasy.premierleague.com/api";
 const CONFIG_PATH = path.resolve("rvfa.config.json");
-const OUTPUT_PATH = path.resolve("docs/data/rvfa.json");
 const MANIFEST_PATH = path.resolve("docs/data/manifest.json");
 const SEASONS_DIR = path.resolve("docs/data/seasons");
 const ROSTER_OUTPUT_PATH = path.resolve("data/roster.json");
@@ -30,8 +29,8 @@ async function readConfig() {
         throw new Error("Each season needs key and name.");
       }
 
-      if (!season.leagues?.rvfa?.leagueId) {
-        throw new Error(`Season ${season.key} needs leagues.rvfa.leagueId.`);
+      if (!season.leagues?.rvfa?.key || !season.leagues?.rvfa?.name) {
+        throw new Error(`Season ${season.key} needs leagues.rvfa.key and leagues.rvfa.name.`);
       }
 
       if (!Array.isArray(season.leagues?.divisions) || season.leagues.divisions.length === 0) {
@@ -39,8 +38,8 @@ async function readConfig() {
       }
 
       for (const division of season.leagues.divisions) {
-        if (!division.key || !division.name || !division.leagueId) {
-          throw new Error(`Each division in ${season.key} needs key, name, and leagueId.`);
+        if (!division.key || !division.name) {
+          throw new Error(`Each division in ${season.key} needs key and name.`);
         }
       }
     }
@@ -55,6 +54,100 @@ async function readConfig() {
 
     throw error;
   }
+}
+
+function parseFetchArgs(argv) {
+  const raw = argv.slice(2);
+  const force = raw.includes("--force");
+  const seasonKey = raw.find((arg) => !arg.startsWith("--")) ?? null;
+
+  return { force, seasonKey };
+}
+
+function isPositiveLeagueId(value) {
+  const id = Number(value);
+
+  return Number.isInteger(id) && id > 0;
+}
+
+function assertSeasonCanBeFetched(season) {
+  if (!isPositiveLeagueId(season.leagues?.rvfa?.leagueId)) {
+    throw new Error(
+      `Season ${season.key} needs a positive leagues.rvfa.leagueId in rvfa.config.json before fetch.`,
+    );
+  }
+
+  for (const division of season.leagues.divisions) {
+    if (!isPositiveLeagueId(division.leagueId)) {
+      throw new Error(
+        `Season ${season.key} division ${division.key} needs a positive leagueId in rvfa.config.json before fetch.`,
+      );
+    }
+  }
+}
+
+async function pathExists(filePath) {
+  try {
+    await access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function readExistingManifest() {
+  try {
+    return JSON.parse(await readFile(MANIFEST_PATH, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      return { currentSeason: null, seasons: [] };
+    }
+
+    throw error;
+  }
+}
+
+function compareSeasonKeysDesc(left, right) {
+  return String(right).localeCompare(String(left));
+}
+
+function buildMergedManifest(config, existingManifest) {
+  const byKey = new Map();
+
+  for (const season of existingManifest.seasons ?? []) {
+    if (season?.key) {
+      byKey.set(season.key, {
+        key: season.key,
+        name: season.name ?? season.key,
+        path: season.path ?? `./seasons/${season.key}.json`,
+      });
+    }
+  }
+
+  for (const season of config.seasons) {
+    byKey.set(season.key, {
+      key: season.key,
+      name: season.name,
+      path: `./seasons/${season.key}.json`,
+    });
+  }
+
+  const seasons = [...byKey.values()].sort((left, right) => {
+    if (left.key === config.currentSeason) {
+      return -1;
+    }
+
+    if (right.key === config.currentSeason) {
+      return 1;
+    }
+
+    return compareSeasonKeysDesc(left.key, right.key);
+  });
+
+  return {
+    currentSeason: config.currentSeason,
+    seasons,
+  };
 }
 
 async function fetchJson(endpoint) {
@@ -405,11 +498,23 @@ function buildRosterExport(rvfaLeague, divisionStandings) {
 
 async function main() {
   const config = await readConfig();
-  const seasonKey = process.argv[2] ?? config.currentSeason;
+  const { force, seasonKey: requestedSeason } = parseFetchArgs(process.argv);
+  const seasonKey = requestedSeason ?? config.currentSeason;
   const season = config.seasons.find((candidate) => candidate.key === seasonKey);
 
   if (!season) {
     throw new Error(`Season ${seasonKey} is not configured in rvfa.config.json.`);
+  }
+
+  assertSeasonCanBeFetched(season);
+
+  const seasonOutputPath = path.join(SEASONS_DIR, `${season.key}.json`);
+  const isCurrentSeason = season.key === config.currentSeason;
+
+  if ((await pathExists(seasonOutputPath)) && !isCurrentSeason && !force) {
+    throw new Error(
+      `Refusing to overwrite archived season ${season.key} at ${path.relative(process.cwd(), seasonOutputPath)}. Re-run with --force if you intend to replace it.`,
+    );
   }
 
   const bootstrap = await fetchJson("/bootstrap-static/");
@@ -480,24 +585,12 @@ async function main() {
     })),
   };
 
-  const seasonOutputPath = path.join(SEASONS_DIR, `${season.key}.json`);
-  const manifest = {
-    currentSeason: config.currentSeason,
-    seasons: config.seasons.map((configuredSeason) => ({
-      key: configuredSeason.key,
-      name: configuredSeason.name,
-      path: `./seasons/${configuredSeason.key}.json`,
-    })),
-  };
+  const existingManifest = await readExistingManifest();
+  const manifest = buildMergedManifest(config, existingManifest);
 
-  await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await mkdir(SEASONS_DIR, { recursive: true });
   await writeFile(seasonOutputPath, `${JSON.stringify(payload, null, 2)}\n`);
   await writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
-
-  if (season.key === config.currentSeason) {
-    await writeFile(OUTPUT_PATH, `${JSON.stringify(payload, null, 2)}\n`);
-  }
 
   await mkdir(path.dirname(ROSTER_OUTPUT_PATH), { recursive: true });
   const rosterExport = {
@@ -510,6 +603,7 @@ async function main() {
   console.log(`Wrote ${path.relative(process.cwd(), ROSTER_OUTPUT_PATH)}`);
 
   console.log(`Wrote ${path.relative(process.cwd(), seasonOutputPath)}`);
+  console.log(`Updated ${path.relative(process.cwd(), MANIFEST_PATH)}`);
 }
 
 main().catch((error) => {

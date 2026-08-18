@@ -1,6 +1,11 @@
 {
-  "currentSeason": "2025-26",
+  "currentSeason": "2026-27",
   "seasons": [
+    {
+      "key": "2026-27",
+      "name": "2026/27",
+      "path": "./seasons/2026-27.json"
+    },
     {
       "key": "2025-26",
       "name": "2025/26",

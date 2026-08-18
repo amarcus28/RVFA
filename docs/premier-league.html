@@ -8,7 +8,7 @@
     <link rel="apple-touch-icon" href="./data/images/pl_logo.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body data-page="league" data-league="premier-league">
+  <body data-page="league" data-league="premier-league" class="is-app-loading">
     <div class="page">
       <header class="site-header">
         <div class="site-header-inner">
@@ -64,7 +64,16 @@
             decoding="async"
           />
         </div>
-        <p id="generated-at">Loading data...</p>
+        <div class="hero-meta">
+          <label class="season-select">
+            <span class="season-select-label">Season</span>
+            <select id="season-select" aria-label="Select season" hidden>
+              <option value="2026-27">2026/27</option>
+              <option value="2025-26">2025/26</option>
+            </select>
+          </label>
+          <p id="generated-at">Loading data...</p>
+        </div>
       </header>
 
       <section class="card">
