@@ -1,17 +1,12 @@
 {
-  "season": "2025-26",
-  "updates": [
+  "seasons": [
     {
-      "gameweek": 38,
-      "published": "2026-05-20",
-      "pdf": "GW38 2026 Update.pdf",
-      "markdown": "gw-38.md"
+      "key": "26-27",
+      "name": "2026/27"
     },
     {
-      "gameweek": 37,
-      "published": "2026-05-14",
-      "pdf": "GW37 2026 Update.pdf",
-      "markdown": "gw-37.md"
+      "key": "25-26",
+      "name": "2025/26"
     }
   ]
 }
