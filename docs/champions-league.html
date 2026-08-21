@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RVA Champions League</title>
+    <link rel="icon" href="./data/images/pl_logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./data/images/pl_logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="champions-league" class="is-app-loading">
+    <div class="page">
+      <header class="site-header">
+        <div class="site-header-inner">
+          <a class="site-brand" href="./index.html" aria-label="The RVFA home">
+            <img
+              class="site-logo"
+              src="./data/images/pl_logo.jpg"
+              alt=""
+              width="52"
+              height="52"
+              decoding="async"
+            />
+            <span class="site-brand-text">The RVFA</span>
+          </a>
+          <nav class="site-nav site-nav--desktop" aria-label="RVFA pages">
+            <a href="./index.html">Home</a>
+            <a href="./overall.html">RVFA Overall</a>
+            <a href="./premier-league.html">Premier League</a>
+            <a href="./championship.html">Championship</a>
+            <a href="./champions-league.html" aria-current="page">RVA Champions League</a>
+            <a href="./history.html">League History</a>
+            <a href="./charter.html">Rules &amp; Prizes</a>
+          </nav>
+          <button
+            type="button"
+            class="site-nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-nav-panel"
+            aria-label="Open menu"
+          >
+            <span class="site-nav-toggle-bars" aria-hidden="true"></span>
+          </button>
+        </div>
+        <nav id="site-nav-panel" class="site-nav site-nav--panel" aria-label="RVFA pages" hidden>
+          <a href="./index.html">Home</a>
+          <a href="./overall.html">RVFA Overall</a>
+          <a href="./premier-league.html">Premier League</a>
+          <a href="./championship.html">Championship</a>
+          <a href="./champions-league.html" aria-current="page">RVA Champions League</a>
+          <a href="./history.html">League History</a>
+          <a href="./charter.html">Rules &amp; Prizes</a>
+        </nav>
+      </header>
+      <main class="site-main">
+      <header class="hero">
+        <p class="eyebrow">Competition</p>
+        <h1>RVA Champions League</h1>
+        <div class="hero-meta">
+          <label class="season-select">
+            <span class="season-select-label">Season</span>
+            <select id="season-select" aria-label="Select season" hidden>
+              <option value="2026-27">2026/27</option>
+              <option value="2025-26">2025/26</option>
+            </select>
+          </label>
+          <p id="generated-at">Loading data...</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="section-heading">
+          <h2>Group stage</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="cl-standings">
+            <thead>
+              <tr>
+                <th><span class="th-long">Rank</span><span class="th-short">#</span></th>
+                <th>Manager</th>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th><span class="th-long">Total Points</span><span class="th-short">Total</span></th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody id="cl-standings"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <h2>Fixtures</h2>
+          <p id="cl-fixtures-status">Loading fixtures...</p>
+        </div>
+        <div id="cl-fixtures"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <h2>Knockout stage</h2>
+          <p id="cl-knockout-status">Loading…</p>
+        </div>
+        <div id="cl-knockout"></div>
+      </section>
+    </main>
+    </div>
+
+    <script src="./site-header.js" defer></script>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

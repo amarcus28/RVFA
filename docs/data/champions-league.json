@@ -1,0 +1,53 @@
+{
+  "_readme": "Hardcoded RVA Champions League. Teams can change between seasons, not mid-season. Group-stage results are computed from fetched FPL gameweek points (after hits) when both managers have a score; until then everyone is 0. Knockout rounds can be added later under knockout.rounds.",
+  "seasons": {
+    "2026-27": {
+      "teams": [
+        { "id": "seamus-magee", "name": "Shea Magee" },
+        { "id": "annan-lu", "name": "Annan Lu" },
+        { "id": "rick-marcus", "name": "Ricky Marcus" },
+        { "id": "alex-lowman", "name": "Alex Lowman" },
+        { "id": "ryan-hall", "name": "Ryan Hall" },
+        { "id": "adam-marcus", "name": "Adam Marcus" },
+        { "id": "kade-flitton", "name": "Kade Flitton" },
+        { "id": "andrew-griffith", "name": "Andy Griffith" }
+      ],
+      "groupStage": {
+        "matches": [
+          { "event": 4, "home": "seamus-magee", "away": "annan-lu" },
+          { "event": 4, "home": "rick-marcus", "away": "alex-lowman" },
+          { "event": 4, "home": "ryan-hall", "away": "adam-marcus" },
+          { "event": 4, "home": "kade-flitton", "away": "andrew-griffith" },
+          { "event": 6, "home": "seamus-magee", "away": "andrew-griffith" },
+          { "event": 6, "home": "annan-lu", "away": "alex-lowman" },
+          { "event": 6, "home": "rick-marcus", "away": "ryan-hall" },
+          { "event": 6, "home": "kade-flitton", "away": "adam-marcus" },
+          { "event": 8, "home": "annan-lu", "away": "ryan-hall" },
+          { "event": 8, "home": "alex-lowman", "away": "andrew-griffith" },
+          { "event": 8, "home": "seamus-magee", "away": "kade-flitton" },
+          { "event": 8, "home": "rick-marcus", "away": "adam-marcus" },
+          { "event": 10, "home": "alex-lowman", "away": "kade-flitton" },
+          { "event": 10, "home": "seamus-magee", "away": "adam-marcus" },
+          { "event": 10, "home": "andrew-griffith", "away": "ryan-hall" },
+          { "event": 10, "home": "annan-lu", "away": "rick-marcus" },
+          { "event": 12, "home": "andrew-griffith", "away": "rick-marcus" },
+          { "event": 12, "home": "ryan-hall", "away": "kade-flitton" },
+          { "event": 12, "home": "annan-lu", "away": "adam-marcus" },
+          { "event": 12, "home": "alex-lowman", "away": "seamus-magee" },
+          { "event": 14, "home": "ryan-hall", "away": "seamus-magee" },
+          { "event": 14, "home": "kade-flitton", "away": "rick-marcus" },
+          { "event": 14, "home": "andrew-griffith", "away": "annan-lu" },
+          { "event": 14, "home": "alex-lowman", "away": "adam-marcus" },
+          { "event": 16, "home": "kade-flitton", "away": "annan-lu" },
+          { "event": 16, "home": "andrew-griffith", "away": "adam-marcus" },
+          { "event": 16, "home": "rick-marcus", "away": "seamus-magee" },
+          { "event": 16, "home": "ryan-hall", "away": "alex-lowman" }
+        ]
+      },
+      "knockout": {
+        "status": "pending",
+        "message": "The knockout stage will be added later this season."
+      }
+    }
+  }
+}

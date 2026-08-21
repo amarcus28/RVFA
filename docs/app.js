@@ -3,6 +3,7 @@ const managerIdentitiesUrl = "./data/managers.json";
 const leagueUpdatesManifestUrl = "./data/league_updates/updates.json";
 const leagueUpdatesBaseUrl = "./data/league_updates/";
 const leagueHistoryUrl = "./data/league-history.json";
+const championsLeagueUrl = "./data/champions-league.json";
 
 const seasonContext = {
   currentSeason: null,
@@ -1105,6 +1106,32 @@ function teamLink(entryId, teamName) {
   }
 
   return `<a class="team-link" href="${managerUrl(entryId)}">${escapedName}</a>`;
+}
+
+function identityPageUrl(identity) {
+  if (!identity?.id) {
+    return null;
+  }
+
+  const params = new URLSearchParams();
+  params.set("manager", identity.id);
+
+  if (seasonContext.selectedSeason && seasonContext.selectedSeason !== seasonContext.currentSeason) {
+    params.set("season", seasonContext.selectedSeason);
+  }
+
+  return `./manager.html?${params.toString()}`;
+}
+
+function identityLink(identity, label) {
+  const text = escapeHtml(label ?? identity?.name ?? "—");
+  const url = identityPageUrl(identity);
+
+  if (!url) {
+    return text;
+  }
+
+  return `<a class="team-link" href="${url}">${text}</a>`;
 }
 
 function historyWinnerCell(name, { emptyLabel = "—", pendingLabel = "TBD" } = {}) {
@@ -3233,6 +3260,336 @@ function renderManagerPage(data) {
   wireManagerGameweekTransferRows(body);
 }
 
+async function loadChampionsLeagueConfig() {
+  const response = await fetch(championsLeagueUrl, { cache: "no-cache" });
+
+  if (!response.ok) {
+    throw new Error(
+      `Could not fetch ${championsLeagueUrl}: ${response.status} ${response.statusText}`,
+    );
+  }
+
+  return response.json();
+}
+
+function netPointsForEvent(manager, eventId) {
+  if (!manager?.eventDetails || eventId == null) {
+    return null;
+  }
+
+  const detail = manager.eventDetails.find((event) => event.event === eventId);
+  const history = detail?.entryHistory;
+
+  if (history?.points == null || !Number.isFinite(Number(history.points))) {
+    return null;
+  }
+
+  const transferHit = Number(history.event_transfers_cost) || 0;
+
+  return Number(history.points) - transferHit;
+}
+
+function clTeamMap(seasonConfig) {
+  const map = new Map();
+
+  for (const team of seasonConfig.teams ?? []) {
+    if (!team?.id) {
+      continue;
+    }
+
+    const identity = findIdentityById(team.id);
+
+    map.set(team.id, {
+      id: team.id,
+      name: team.name ?? identity?.name ?? team.id,
+      identity,
+    });
+  }
+
+  return map;
+}
+
+function clManagerForTeam(team, data, seasonKey) {
+  if (!team?.identity) {
+    return null;
+  }
+
+  const entryId = resolveEntryIdForIdentity(team.identity, data, seasonKey);
+
+  if (entryId == null) {
+    return null;
+  }
+
+  return data.managers?.find((candidate) => candidate.id === entryId) ?? null;
+}
+
+function resolveClMatch(match, teams, data, seasonKey) {
+  const home = teams.get(match.home) ?? null;
+  const away = teams.get(match.away) ?? null;
+  const homeScore = netPointsForEvent(clManagerForTeam(home, data, seasonKey), match.event);
+  const awayScore = netPointsForEvent(clManagerForTeam(away, data, seasonKey), match.event);
+
+  return {
+    event: match.event,
+    home,
+    away,
+    homeScore,
+    awayScore,
+    complete: homeScore != null && awayScore != null,
+  };
+}
+
+function managerSeasonTotal(manager) {
+  if (!manager) {
+    return null;
+  }
+
+  const latest = latestGameweek(manager);
+  const fromLatest = latest?.total_points ?? latest?.entryHistory?.total_points ?? latest?.totalPoints;
+
+  if (fromLatest != null && Number.isFinite(Number(fromLatest))) {
+    return Number(fromLatest);
+  }
+
+  if (manager?.totalPoints != null && Number.isFinite(Number(manager.totalPoints))) {
+    return Number(manager.totalPoints);
+  }
+
+  return null;
+}
+
+function emptyClRow(team, data, seasonKey) {
+  const manager = clManagerForTeam(team, data, seasonKey);
+
+  return {
+    id: team.id,
+    name: team.name,
+    identity: team.identity,
+    won: 0,
+    drawn: 0,
+    lost: 0,
+    totalPoints: managerSeasonTotal(manager),
+    pts: 0,
+  };
+}
+
+function clGroupStandings(seasonConfig, data, seasonKey) {
+  const teams = clTeamMap(seasonConfig);
+  const rows = new Map();
+
+  for (const team of teams.values()) {
+    rows.set(team.id, emptyClRow(team, data, seasonKey));
+  }
+
+  const matches = (seasonConfig.groupStage?.matches ?? []).map((match) =>
+    resolveClMatch(match, teams, data, seasonKey),
+  );
+
+  for (const match of matches) {
+    if (!match.complete || !match.home || !match.away) {
+      continue;
+    }
+
+    const homeRow = rows.get(match.home.id);
+    const awayRow = rows.get(match.away.id);
+
+    if (!homeRow || !awayRow) {
+      continue;
+    }
+
+    if (match.homeScore > match.awayScore) {
+      homeRow.won += 1;
+      homeRow.pts += 3;
+      awayRow.lost += 1;
+    } else if (match.awayScore > match.homeScore) {
+      awayRow.won += 1;
+      awayRow.pts += 3;
+      homeRow.lost += 1;
+    } else {
+      homeRow.drawn += 1;
+      awayRow.drawn += 1;
+      homeRow.pts += 1;
+      awayRow.pts += 1;
+    }
+  }
+
+  const standings = [...rows.values()].sort((rowA, rowB) => {
+    if (rowB.pts !== rowA.pts) {
+      return rowB.pts - rowA.pts;
+    }
+
+    const totalA = rowA.totalPoints ?? -1;
+    const totalB = rowB.totalPoints ?? -1;
+
+    if (totalB !== totalA) {
+      return totalB - totalA;
+    }
+
+    return rowA.name.localeCompare(rowB.name);
+  });
+
+  return { matches, standings };
+}
+
+function renderClStandings(standings) {
+  const body = document.querySelector("#cl-standings");
+
+  if (!body) {
+    return;
+  }
+
+  body.innerHTML = standings
+    .map(
+      (row, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${identityLink(row.identity, row.name)}</td>
+          <td class="cl-stat">${formatCount(row.won)}</td>
+          <td class="cl-stat">${formatCount(row.drawn)}</td>
+          <td class="cl-stat">${formatCount(row.lost)}</td>
+          <td class="cl-stat">${formatCount(row.totalPoints)}</td>
+          <td class="cl-stat">${formatCount(row.pts)}</td>
+        </tr>
+      `,
+    )
+    .join("");
+}
+
+function clScoreCell(match) {
+  if (match.homeScore == null && match.awayScore == null) {
+    return "–";
+  }
+
+  return `${formatCount(match.homeScore, "-")} – ${formatCount(match.awayScore, "-")}`;
+}
+
+function renderClFixtures(matches) {
+  const status = document.querySelector("#cl-fixtures-status");
+  const container = document.querySelector("#cl-fixtures");
+
+  if (!status || !container) {
+    return;
+  }
+
+  if (!matches.length) {
+    status.textContent = "No fixtures";
+    container.innerHTML = '<p class="empty-state">No group stage fixtures yet.</p>';
+    return;
+  }
+
+  const played = matches.filter((match) => match.complete).length;
+  status.textContent = `${formatCount(played)} of ${formatCount(matches.length)} played`;
+
+  const byEvent = new Map();
+
+  for (const match of matches) {
+    if (!byEvent.has(match.event)) {
+      byEvent.set(match.event, []);
+    }
+
+    byEvent.get(match.event).push(match);
+  }
+
+  const roundRows = [...byEvent.entries()].flatMap(([event, roundMatches]) => {
+    const titleRow = `
+      <tr class="cup-round-label">
+        <td colspan="3">
+          <h3 class="cup-round-heading">Gameweek ${escapeHtml(String(event))}</h3>
+        </td>
+      </tr>`;
+
+    const matchRows = roundMatches.map((match) => {
+      const homeName = match.home?.name ?? "TBD";
+      const awayName = match.away?.name ?? "TBD";
+
+      return `
+        <tr>
+          <td class="cup-td-t1">${identityLink(match.home?.identity, homeName)}</td>
+          <td class="cup-td-score">${clScoreCell(match)}</td>
+          <td class="cup-td-t2">${identityLink(match.away?.identity, awayName)}</td>
+        </tr>`;
+    });
+
+    return [titleRow, ...matchRows];
+  });
+
+  container.innerHTML = `
+    <div class="table-wrap cup-table-wrap">
+      <table class="cup-matchups">
+        <thead>
+          <tr>
+            <th class="cup-th-t1">Home</th>
+            <th class="cup-th-score"><span class="th-long">Score</span><span class="th-short">Scr</span></th>
+            <th class="cup-th-t2">Away</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${roundRows.join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderClKnockout(knockout) {
+  const status = document.querySelector("#cl-knockout-status");
+  const container = document.querySelector("#cl-knockout");
+
+  if (!status || !container) {
+    return;
+  }
+
+  const pending = knockout?.status === "pending" || !knockout?.rounds?.length;
+  const message = knockout?.message ?? "The knockout stage will be added later this season.";
+
+  status.textContent = pending ? "Later this season" : "";
+  container.innerHTML = `<p class="empty-state">${escapeHtml(message)}</p>`;
+}
+
+function renderClMissingSeason() {
+  const tableBody = document.querySelector("#cl-standings");
+  const fixturesStatus = document.querySelector("#cl-fixtures-status");
+  const fixtures = document.querySelector("#cl-fixtures");
+  const knockoutStatus = document.querySelector("#cl-knockout-status");
+  const knockout = document.querySelector("#cl-knockout");
+
+  if (tableBody) {
+    tableBody.innerHTML =
+      '<tr><td colspan="7" class="empty-state">No RVA Champions League for this season.</td></tr>';
+  }
+
+  if (fixturesStatus) {
+    fixturesStatus.textContent = "";
+  }
+
+  if (fixtures) {
+    fixtures.innerHTML = '<p class="empty-state">No RVA Champions League for this season.</p>';
+  }
+
+  if (knockoutStatus) {
+    knockoutStatus.textContent = "";
+  }
+
+  if (knockout) {
+    knockout.innerHTML = '<p class="empty-state">No RVA Champions League for this season.</p>';
+  }
+}
+
+async function renderChampionsLeaguePage(data) {
+  const config = await loadChampionsLeagueConfig();
+  const seasonKey = seasonContext.selectedSeason;
+  const seasonConfig = config.seasons?.[seasonKey];
+
+  if (!seasonConfig) {
+    renderClMissingSeason();
+    return;
+  }
+
+  const { matches, standings } = clGroupStandings(seasonConfig, data, seasonKey);
+  renderClStandings(standings);
+  renderClFixtures(matches);
+  renderClKnockout(seasonConfig.knockout);
+}
+
 async function main() {
   const page = document.body.dataset.page;
 
@@ -3244,7 +3601,8 @@ async function main() {
 
   const manifest = await loadDataManifest();
   const identities = await loadManagerIdentities();
-  const allowQuery = page === "overall" || page === "league" || page === "manager";
+  const allowQuery =
+    page === "overall" || page === "league" || page === "manager" || page === "champions-league";
   const selectedSeason = resolveSelectedSeasonKey(manifest, { allowQuery });
 
   if (!selectedSeason) {
@@ -3289,6 +3647,12 @@ async function main() {
       ],
       { includeLeagueName: false, prizeCaption: CUP_PRIZE_CAPTION.overall },
     );
+    finishAppLoading();
+    return;
+  }
+
+  if (page === "champions-league") {
+    await renderChampionsLeaguePage(data);
     finishAppLoading();
     return;
   }
