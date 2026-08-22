@@ -138,9 +138,6 @@ function markdownToHtml(markdown) {
   return html.join("");
 }
 
-/** Instant when squads lock: August 21, 2026 at 18:30 BST (17:30 UTC). */
-const GW_DEADLINE_MS = Date.parse("2026-08-21T17:30:00Z");
-
 function formatDeadlineInLocalTime(ms) {
   return new Intl.DateTimeFormat(undefined, {
     weekday: "short",
@@ -177,20 +174,69 @@ function applyCountdownToDom(el, parts) {
   );
 }
 
-function startGameweekDeadlineCountdown() {
+function nextGameweekDeadline(data) {
+  const gameweeks = Array.isArray(data?.gameweeks) ? data.gameweeks : [];
+  const now = Date.now();
+
+  const parsed = gameweeks
+    .map((gw) => ({
+      gw,
+      ms: Date.parse(gw?.deadlineTime),
+    }))
+    .filter((row) => Number.isFinite(row.ms));
+
+  const labeled = (row) => ({
+    ms: row.ms,
+    id: row.gw.id,
+    name: row.gw.name ?? (row.gw.id != null ? `Gameweek ${row.gw.id}` : "Gameweek"),
+  });
+
+  const flaggedNext = parsed.find((row) => row.gw.isNext && row.ms > now);
+
+  if (flaggedNext) {
+    return labeled(flaggedNext);
+  }
+
+  const upcoming = parsed.filter((row) => row.ms > now).sort((a, b) => a.ms - b.ms);
+
+  return upcoming[0] ? labeled(upcoming[0]) : null;
+}
+
+function startGameweekDeadlineCountdown(data) {
   const el = document.querySelector("#gw-deadline-countdown");
   const datetimeEl = document.querySelector("#gw-deadline-datetime");
+  const headingEl = document.querySelector("#gw-deadline-heading");
+  const deadline = nextGameweekDeadline(data);
 
   if (!el) {
     return;
   }
 
+  if (!deadline) {
+    if (headingEl) {
+      headingEl.textContent = "Gameweek deadline";
+    }
+
+    if (datetimeEl) {
+      datetimeEl.textContent = "";
+    }
+
+    el.classList.add("gw-deadline-countdown--done");
+    el.removeAttribute("aria-label");
+    el.textContent = "No upcoming gameweek deadline.";
+    return;
+  }
+
+  if (headingEl) {
+    headingEl.textContent = `${deadline.name} deadline`;
+  }
+
   if (datetimeEl) {
-    datetimeEl.textContent = formatDeadlineInLocalTime(GW_DEADLINE_MS);
+    datetimeEl.textContent = formatDeadlineInLocalTime(deadline.ms);
   }
 
   const tick = () => {
-    const remaining = GW_DEADLINE_MS - Date.now();
+    const remaining = deadline.ms - Date.now();
 
     if (remaining <= 0) {
       el.classList.add("gw-deadline-countdown--done");
@@ -3629,7 +3675,7 @@ async function main() {
   setGeneratedAt(data);
 
   if (page === "home") {
-    startGameweekDeadlineCountdown();
+    startGameweekDeadlineCountdown(data);
     renderManagerOfTheWeekHome(data);
     await renderHomePage();
     finishAppLoading();
