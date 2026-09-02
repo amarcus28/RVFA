@@ -1581,7 +1581,12 @@ const CUP_PRIZE_CAPTION = {
 };
 
 const PREMIER_LEAGUE_STANDINGS_PRIZE_CAPTION =
-  "Season prizes: $414 (1st), $207 (2nd), $69 (3rd). Top 7 earn Champions League qualification.";
+  "Season prizes: $474 (1st), $237 (2nd), $79 (3rd). Top 7 earn Champions League qualification.";
+
+const PREMIER_LEAGUE_STANDINGS_PRIZE_CAPTION_2025_26 =
+  "Season prizes: $414 (1st), $207 (2nd), $69 (3rd)";
+
+const CHAMPIONSHIP_STANDINGS_PRIZE_CAPTION = "Season prizes: $50 (1st), $30 (2nd)";
 
 function cupWinnerEntry(match) {
   if (!match) {
@@ -1790,11 +1795,12 @@ function renderLeagueStandings(league, data) {
   if (table) {
     const captionSelector = "caption.standings-prize-caption";
     const existingCaption = table.querySelector(captionSelector);
+    const prizeCaption = standingsPrizeCaption(league);
 
-    if (league.key === "premier-league") {
+    if (prizeCaption) {
       const caption = existingCaption ?? document.createElement("caption");
       caption.className = "standings-prize-caption";
-      caption.textContent = PREMIER_LEAGUE_STANDINGS_PRIZE_CAPTION;
+      caption.textContent = prizeCaption;
 
       if (!existingCaption) {
         table.insertBefore(caption, table.firstElementChild);
@@ -1803,6 +1809,20 @@ function renderLeagueStandings(league, data) {
       existingCaption.remove();
     }
   }
+}
+
+function standingsPrizeCaption(league) {
+  if (league.key === "premier-league") {
+    return usesExpandedStandingsZones()
+      ? PREMIER_LEAGUE_STANDINGS_PRIZE_CAPTION
+      : PREMIER_LEAGUE_STANDINGS_PRIZE_CAPTION_2025_26;
+  }
+
+  if (league.key === "championship" && usesExpandedStandingsZones()) {
+    return CHAMPIONSHIP_STANDINGS_PRIZE_CAPTION;
+  }
+
+  return null;
 }
 
 function usesExpandedStandingsZones() {
@@ -1839,11 +1859,13 @@ function standingsRowClass(league, team) {
   }
 
   if (league.key === "championship") {
-    if (rank === 1) {
+    if (expandedZones) {
+      if (rank >= 1 && rank <= 2) {
+        return "zone-qualify";
+      }
+    } else if (rank === 1) {
       return "zone-gold";
-    }
-
-    if (rank === 2) {
+    } else if (rank === 2) {
       return "zone-silver";
     }
 
