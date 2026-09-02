@@ -1557,7 +1557,7 @@ const CUP_PRIZE_CAPTION = {
 };
 
 const PREMIER_LEAGUE_STANDINGS_PRIZE_CAPTION =
-  "Season prizes: $414 (1st), $207 (2nd), $69 (3rd)";
+  "Season prizes: $414 (1st), $207 (2nd), $69 (3rd). Top 7 earn Champions League qualification.";
 
 function cupWinnerEntry(match) {
   if (!match) {
@@ -1781,23 +1781,17 @@ function renderLeagueStandings(league, data) {
   }
 }
 
+function usesExpandedStandingsZones() {
+  const seasonKey = seasonContext.selectedSeason ?? seasonContext.currentSeason;
+  return (seasonKey ?? "") >= "2026-27";
+}
+
 function standingsRowClass(league, team) {
   const rank = Number(team.rank);
+  const expandedZones = usesExpandedStandingsZones();
 
   if (league.key === "premier-league") {
     const bottomTwoStart = league.standings.length - 1;
-
-    if (rank === 1) {
-      return "zone-gold";
-    }
-
-    if (rank === 2) {
-      return "zone-silver";
-    }
-
-    if (rank === 3) {
-      return "zone-bronze";
-    }
 
     if (rank >= bottomTwoStart) {
       return "zone-relegation";
@@ -1805,6 +1799,18 @@ function standingsRowClass(league, team) {
 
     if (rank === bottomTwoStart - 1) {
       return "zone-playoff";
+    }
+
+    if (expandedZones) {
+      if (rank >= 1 && rank <= 7) {
+        return "zone-qualify";
+      }
+    } else if (rank === 1) {
+      return "zone-gold";
+    } else if (rank === 2) {
+      return "zone-silver";
+    } else if (rank === 3) {
+      return "zone-bronze";
     }
   }
 
@@ -1815,6 +1821,10 @@ function standingsRowClass(league, team) {
 
     if (rank === 2) {
       return "zone-silver";
+    }
+
+    if (expandedZones && rank >= 3 && rank <= 6) {
+      return "zone-bronze";
     }
   }
 
