@@ -1,78 +1,128 @@
 {
-  "season": "2025-26",
   "divisionKey": "premier-league",
   "divisionName": "Premier League",
-  "_readme": "Set entryId to the FPL entry number for each winner you want listed (rows without entryId are hidden). Team and manager names come from standings when possible; gameweeks (e.g. 4-7) are summed from rvfa.json as raw GW points minus transfer point hits (event_transfers_cost). Each month's gameweek band must match docs/data/rvfa.json currentGameweek so the live top-3 table below can find the active month.",
-  "winners": [
-    {
-      "month": "August",
-      "gameweeks": "1-3",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 1162261
+  "_readme": "Winners are keyed by season. Set entryId to the FPL entry number for each winner you want listed (rows without entryId are hidden). Team and manager names come from standings when possible; gameweeks (e.g. 1-2) are summed from the season file as raw GW points minus transfer point hits. Each month's gameweek band is used so the live top-3 table can find the active month.",
+  "seasons": {
+    "2026-27": {
+      "winners": [
+        {
+          "month": "August",
+          "gameweeks": "1-2",
+          "team": "The Grateful Red",
+          "manager": "Mitchell Broughton",
+          "entryId": 2294004
+        },
+        {
+          "month": "September",
+          "gameweeks": "3-5"
+        },
+        {
+          "month": "October",
+          "gameweeks": "6-9"
+        },
+        {
+          "month": "November",
+          "gameweeks": "10-12"
+        },
+        {
+          "month": "December",
+          "gameweeks": "13-18"
+        },
+        {
+          "month": "January",
+          "gameweeks": "19-23"
+        },
+        {
+          "month": "February",
+          "gameweeks": "24-27"
+        },
+        {
+          "month": "March",
+          "gameweeks": "28-30"
+        },
+        {
+          "month": "April",
+          "gameweeks": "31-33"
+        },
+        {
+          "month": "May",
+          "gameweeks": "34-38"
+        }
+      ]
     },
-    {
-      "month": "September",
-      "gameweeks": "4-7",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 530268
-    },
-    {
-      "month": "October",
-      "gameweeks": "8-10",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 5872206
-    },
-    {
-      "month": "November",
-      "gameweeks": "11-14",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 4463887
-    },
-    {
-      "month": "December",
-      "gameweeks": "15-18",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 4337010
-    },
-    {
-      "month": "January",
-      "gameweeks": "19-22",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 1162261
-    },
-    {
-      "month": "February",
-      "gameweeks": "23-26",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 6897611
-    },
-    {
-      "month": "March",
-      "gameweeks": "27-29",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 3119127
-    },
-    {
-      "month": "April",
-      "gameweeks": "30-34",
-      "team": "Team name",
-      "manager": "Manager name",
-      "entryId": 1162261
-    },
-    {
-      "month": "May",
-      "gameweeks": "35-38",
-      "team": "Club Finesse",
-      "manager": "Ryan Hall",
-      "entryId": 1162261
+    "2025-26": {
+      "winners": [
+        {
+          "month": "August",
+          "gameweeks": "1-3",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 1162261
+        },
+        {
+          "month": "September",
+          "gameweeks": "4-7",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 530268
+        },
+        {
+          "month": "October",
+          "gameweeks": "8-10",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 5872206
+        },
+        {
+          "month": "November",
+          "gameweeks": "11-14",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 4463887
+        },
+        {
+          "month": "December",
+          "gameweeks": "15-18",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 4337010
+        },
+        {
+          "month": "January",
+          "gameweeks": "19-22",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 1162261
+        },
+        {
+          "month": "February",
+          "gameweeks": "23-26",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 6897611
+        },
+        {
+          "month": "March",
+          "gameweeks": "27-29",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 3119127
+        },
+        {
+          "month": "April",
+          "gameweeks": "30-34",
+          "team": "Team name",
+          "manager": "Manager name",
+          "entryId": 1162261
+        },
+        {
+          "month": "May",
+          "gameweeks": "35-38",
+          "team": "Club Finesse",
+          "manager": "Ryan Hall",
+          "entryId": 1162261
+        }
+      ]
     }
-  ]
+  }
 }

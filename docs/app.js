@@ -780,6 +780,29 @@ function motmRowHasEntryId(row) {
   return raw != null && !Number.isNaN(raw);
 }
 
+function resolveMotmForSeason(motm, seasonKey) {
+  if (motm?.seasons && typeof motm.seasons === "object") {
+    const block = motm.seasons[seasonKey];
+
+    if (!block) {
+      return null;
+    }
+
+    return {
+      season: seasonKey,
+      divisionKey: motm.divisionKey,
+      divisionName: motm.divisionName,
+      winners: Array.isArray(block.winners) ? block.winners : [],
+    };
+  }
+
+  if (motm?.season && seasonKey && motm.season !== seasonKey) {
+    return null;
+  }
+
+  return motm;
+}
+
 function findMotmPeriodForCurrentGameweek(winners, currentGw) {
   if (!Number.isFinite(currentGw)) {
     return null;
@@ -1497,8 +1520,9 @@ async function renderManagerOfTheMonth(leagueKey, league, data) {
     }
 
     const motm = await response.json();
+    const resolved = resolveMotmForSeason(motm, data.season);
 
-    if (motm.season && data.season && motm.season !== data.season) {
+    if (!resolved) {
       status.textContent = data.seasonName ?? data.season;
       body.innerHTML = '<tr><td colspan="5">No Manager of the Month results yet for this season.</td></tr>';
 
@@ -1510,8 +1534,8 @@ async function renderManagerOfTheMonth(leagueKey, league, data) {
       return;
     }
 
-    renderMotmWinnersTable(leagueKey, data, motm);
-    renderMotmLiveLeaders(league, data, motm);
+    renderMotmWinnersTable(leagueKey, data, resolved);
+    renderMotmLiveLeaders(league, data, resolved);
   } catch (error) {
     status.textContent = "";
     body.innerHTML = errorRow(error.message);
