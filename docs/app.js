@@ -1833,15 +1833,15 @@ function usesExpandedStandingsZones() {
 function standingsRowClass(league, team) {
   const rank = Number(team.rank);
   const expandedZones = usesExpandedStandingsZones();
+  const tablePos = league.standings.indexOf(team) + 1;
+  const tableSize = league.standings.length;
 
   if (league.key === "premier-league") {
-    const bottomTwoStart = league.standings.length - 1;
-
-    if (rank >= bottomTwoStart) {
+    if (tablePos >= tableSize - 1) {
       return "zone-relegation";
     }
 
-    if (rank === bottomTwoStart - 1) {
+    if (tablePos === tableSize - 2) {
       return "zone-playoff";
     }
 
@@ -3557,12 +3557,51 @@ function renderClStandings(standings) {
     .join("");
 }
 
+function clMatchWinnerSide(match) {
+  if (!match?.complete || match.homeScore == null || match.awayScore == null) {
+    return null;
+  }
+
+  if (match.homeScore > match.awayScore) {
+    return "home";
+  }
+
+  if (match.awayScore > match.homeScore) {
+    return "away";
+  }
+
+  return null;
+}
+
+function clScoreValue(score, isWinner) {
+  const value = formatCount(score, "-");
+
+  if (!isWinner) {
+    return value;
+  }
+
+  return `<span class="cl-score-winner">${value}</span>`;
+}
+
 function clScoreCell(match) {
   if (match.homeScore == null && match.awayScore == null) {
     return "–";
   }
 
-  return `${formatCount(match.homeScore, "-")} – ${formatCount(match.awayScore, "-")}`;
+  const winner = clMatchWinnerSide(match);
+
+  return `${clScoreValue(match.homeScore, winner === "home")} – ${clScoreValue(match.awayScore, winner === "away")}`;
+}
+
+function clTeamCell(match, side) {
+  const team = side === "home" ? match.home : match.away;
+  const name = team?.name ?? "TBD";
+  const cellClass = side === "home" ? "cup-td-t1" : "cup-td-t2";
+  const isWinner = clMatchWinnerSide(match) === side;
+  const winnerClass = isWinner ? " cup-td-winner" : "";
+  const winnerAttr = isWinner ? ' title="Winner"' : "";
+
+  return `<td class="${cellClass}${winnerClass}"${winnerAttr}>${identityLink(team?.identity, name)}</td>`;
 }
 
 function renderClFixtures(matches) {
@@ -3600,17 +3639,14 @@ function renderClFixtures(matches) {
         </td>
       </tr>`;
 
-    const matchRows = roundMatches.map((match) => {
-      const homeName = match.home?.name ?? "TBD";
-      const awayName = match.away?.name ?? "TBD";
-
-      return `
+    const matchRows = roundMatches.map(
+      (match) => `
         <tr>
-          <td class="cup-td-t1">${identityLink(match.home?.identity, homeName)}</td>
+          ${clTeamCell(match, "home")}
           <td class="cup-td-score">${clScoreCell(match)}</td>
-          <td class="cup-td-t2">${identityLink(match.away?.identity, awayName)}</td>
-        </tr>`;
-    });
+          ${clTeamCell(match, "away")}
+        </tr>`,
+    );
 
     return [titleRow, ...matchRows];
   });
