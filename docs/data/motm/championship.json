@@ -21,7 +21,10 @@
         },
         {
           "month": "October",
-          "gameweeks": "6-9"
+          "gameweeks": "6-9",
+          "team": "Chinicius Jr.",
+          "manager": "Wylie Shiffert",
+          "entryId": 3422243
         },
         {
           "month": "November",

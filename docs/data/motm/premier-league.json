@@ -21,7 +21,10 @@
         },
         {
           "month": "October",
-          "gameweeks": "6-9"
+          "gameweeks": "6-9",
+          "team": "The Kuluminati",
+          "manager": "Adam Marcus",
+          "entryId": 425156
         },
         {
           "month": "November",
