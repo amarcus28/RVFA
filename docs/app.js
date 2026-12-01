@@ -2610,7 +2610,12 @@ function applyLeagueChartSeriesToggle(section, toggle) {
     return;
   }
 
-  const vis = toggle.checked ? "visible" : "hidden";
+  const checked = toggle.checked;
+  const vis = checked ? "visible" : "hidden";
+
+  for (const box of section.querySelectorAll(`.league-chart-series-toggle[data-entry-id="${CSS.escape(id)}"]`)) {
+    box.checked = checked;
+  }
 
   for (const svg of section.querySelectorAll(".league-season-chart-svg")) {
     for (const el of svg.querySelectorAll(`[data-entry-id="${id}"]`)) {
@@ -2618,32 +2623,8 @@ function applyLeagueChartSeriesToggle(section, toggle) {
     }
   }
 
-  const item = toggle.closest(".manager-chart-legend-item");
-
-  if (item) {
-    item.classList.toggle("is-off", !toggle.checked);
-  }
-}
-
-function syncLeagueTeamsToggle(section) {
-  const toggle = section.querySelector(".league-chart-teams-toggle");
-  const boxes = [...section.querySelectorAll(".league-chart-series-toggle")];
-
-  if (!toggle || !boxes.length) {
-    return;
-  }
-
-  const checked = boxes.filter((box) => box.checked);
-
-  if (checked.length === boxes.length) {
-    toggle.textContent = "All teams";
-  } else if (checked.length === 0) {
-    toggle.textContent = "No teams";
-  } else if (checked.length === 1) {
-    const name = checked[0].closest(".manager-chart-legend-item")?.querySelector(".league-chart-team-name")?.textContent?.trim();
-    toggle.textContent = name || "1 team";
-  } else {
-    toggle.textContent = `${checked.length} teams`;
+  for (const item of section.querySelectorAll(`.manager-chart-legend-item[data-entry-id="${CSS.escape(id)}"]`)) {
+    item.classList.toggle("is-off", !checked);
   }
 }
 
@@ -2669,12 +2650,12 @@ function wireLeagueChartLegend(section, onToggle) {
 
 function renderLeagueSeasonCharts(league, data) {
   const section = document.querySelector("#league-season-charts");
-  const legendEl = section?.querySelector(".league-chart-teams-list");
+  const legendLists = [...(section?.querySelectorAll(".league-chart-side-legend") ?? [])];
   const rankSvg = document.querySelector("#league-rank-chart-svg");
   const gapSvg = document.querySelector("#league-gap-chart-svg");
   const tooltip = document.querySelector("#league-chart-tooltip");
 
-  if (!section || !legendEl || !rankSvg || !tooltip) {
+  if (!section || !legendLists.length || !rankSvg || !tooltip) {
     return;
   }
 
@@ -2693,7 +2674,7 @@ function renderLeagueSeasonCharts(league, data) {
 
   const { gws, series, rankScaleMax } = model;
   const W = 800;
-  const H = 300;
+  const H = 480;
   const pad = { l: 56, r: 26, t: 14, b: 52 };
   const plotW = W - pad.l - pad.r;
   const plotH = H - pad.t - pad.b;
@@ -2713,18 +2694,22 @@ function renderLeagueSeasonCharts(league, data) {
   let xAt = (gw) => pad.l + ((Number(gw) - gws[0]) / Math.max(1, gws.at(-1) - gws[0])) * plotW;
   let crosshairs = [];
 
-  legendEl.innerHTML = series
+  const legendHtml = series
     .map(
       (s) => `
       <li class="manager-chart-legend-item" data-entry-id="${escapeHtml(String(s.entryId))}">
         <label class="manager-chart-legend-label">
           <input type="checkbox" class="league-chart-series-toggle manager-chart-series-toggle" checked data-entry-id="${escapeHtml(String(s.entryId))}" />
           <span class="manager-chart-swatch" style="background:${escapeHtml(s.color)}" aria-hidden="true"></span>
-          <span class="league-chart-team-name">${escapeHtml(s.label)}</span>
+          <span class="league-chart-team-name" title="${escapeHtml(s.label)}">${escapeHtml(s.label)}</span>
         </label>
       </li>`,
     )
     .join("");
+
+  for (const list of legendLists) {
+    list.innerHTML = legendHtml;
+  }
 
   let rankYTicks = "";
 
@@ -3173,19 +3158,18 @@ function renderLeagueSeasonCharts(league, data) {
   }
 
   const refreshSeries = () => {
-    syncLeagueTeamsToggle(section);
     paint();
   };
 
   const removeLegend = wireLeagueChartLegend(section, refreshSeries);
 
-  const selectAllBtn = section.querySelector(".league-chart-select-all");
-  const deselectAllBtn = section.querySelector(".league-chart-deselect-all");
+  const selectAllBtns = [...section.querySelectorAll(".league-chart-select-all")];
+  const deselectAllBtns = [...section.querySelectorAll(".league-chart-deselect-all")];
 
   /** @type {() => void} */
   let removeBulkSeriesHandlers = () => {};
 
-  if (selectAllBtn && deselectAllBtn) {
+  if (selectAllBtns.length && deselectAllBtns.length) {
     const applyAllChecked = (checked) => {
       for (const toggle of section.querySelectorAll(".league-chart-series-toggle")) {
         toggle.checked = checked;
@@ -3198,55 +3182,24 @@ function renderLeagueSeasonCharts(league, data) {
     const onSelectAll = () => applyAllChecked(true);
     const onDeselectAll = () => applyAllChecked(false);
 
-    selectAllBtn.addEventListener("click", onSelectAll);
-    deselectAllBtn.addEventListener("click", onDeselectAll);
+    for (const button of selectAllBtns) {
+      button.addEventListener("click", onSelectAll);
+    }
+
+    for (const button of deselectAllBtns) {
+      button.addEventListener("click", onDeselectAll);
+    }
 
     removeBulkSeriesHandlers = () => {
-      selectAllBtn.removeEventListener("click", onSelectAll);
-      deselectAllBtn.removeEventListener("click", onDeselectAll);
+      for (const button of selectAllBtns) {
+        button.removeEventListener("click", onSelectAll);
+      }
+
+      for (const button of deselectAllBtns) {
+        button.removeEventListener("click", onDeselectAll);
+      }
     };
   }
-
-  const teamsToggle = section.querySelector(".league-chart-teams-toggle");
-  const teamsPanel = section.querySelector(".league-chart-teams-panel");
-
-  const setTeamsOpen = (open) => {
-    if (!teamsPanel || !teamsToggle) {
-      return;
-    }
-
-    teamsPanel.hidden = !open;
-    teamsToggle.setAttribute("aria-expanded", open ? "true" : "false");
-  };
-
-  const onTeamsToggle = (event) => {
-    event.stopPropagation();
-    setTeamsOpen(teamsPanel?.hidden !== false);
-  };
-
-  const onTeamsDocClick = (event) => {
-    if (!teamsPanel || teamsPanel.hidden) {
-      return;
-    }
-
-    const target = event.target;
-
-    if (target instanceof Node && (teamsPanel.contains(target) || teamsToggle?.contains(target))) {
-      return;
-    }
-
-    setTeamsOpen(false);
-  };
-
-  const onTeamsKey = (event) => {
-    if (event.key === "Escape") {
-      setTeamsOpen(false);
-    }
-  };
-
-  teamsToggle?.addEventListener("click", onTeamsToggle);
-  document.addEventListener("click", onTeamsDocClick);
-  document.addEventListener("keydown", onTeamsKey);
 
   const resetBtn = section.querySelector(".league-chart-reset-range");
 
@@ -3262,10 +3215,6 @@ function renderLeagueSeasonCharts(league, data) {
     removeLegend();
     removeBulkSeriesHandlers();
     resetBtn?.removeEventListener("click", onReset);
-    teamsToggle?.removeEventListener("click", onTeamsToggle);
-    document.removeEventListener("click", onTeamsDocClick);
-    document.removeEventListener("keydown", onTeamsKey);
-    setTeamsOpen(false);
     drag = null;
 
     for (const svg of chartSvgs) {
@@ -3991,7 +3940,7 @@ function renderClStandings(standings) {
   body.innerHTML = standings
     .map(
       (row, index) => `
-        <tr>
+        <tr class="${index < 4 ? "zone-qualify" : ""}">
           <td>${index + 1}</td>
           <td>${identityLink(row.identity, row.name)}</td>
           <td class="cl-stat">${formatCount(row.won)}</td>

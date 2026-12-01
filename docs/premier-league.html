@@ -104,35 +104,36 @@
       <section class="card league-season-charts" id="league-season-charts" hidden>
         <div class="section-heading">
           <h2>League position history</h2>
-          <div class="league-chart-legend-actions" role="group" aria-label="Chart filters">
-            <div class="league-chart-teams">
-              <button
-                type="button"
-                class="league-chart-teams-toggle"
-                aria-expanded="false"
-                aria-controls="league-chart-legend"
-              >
-                All teams
-              </button>
-              <div class="league-chart-teams-panel" id="league-chart-legend" hidden>
-                <div class="league-chart-teams-bulk">
-                  <button type="button" class="league-chart-select-all">Select all</button>
-                  <button type="button" class="league-chart-deselect-all">Deselect all</button>
-                </div>
-                <ul class="league-chart-teams-list" aria-label="Teams to show"></ul>
-              </div>
-            </div>
+          <div class="league-chart-legend-actions">
             <button type="button" class="league-chart-reset-range" hidden>Reset range</button>
           </div>
         </div>
         <p class="manager-chart-note league-chart-brush-note">Drag across a chart to focus on those gameweeks. Double-click to show the full season.</p>
-        <div class="league-chart-single">
-          <svg id="league-rank-chart-svg" class="league-season-chart-svg" focusable="false"></svg>
+        <div class="league-chart-row">
+          <div class="league-chart-plot">
+            <svg id="league-rank-chart-svg" class="league-season-chart-svg" focusable="false"></svg>
+          </div>
+          <aside class="league-chart-key">
+            <div class="league-chart-key-actions" role="group" aria-label="Position chart teams">
+              <button type="button" class="league-chart-select-all">Select all</button>
+              <button type="button" class="league-chart-deselect-all">Deselect all</button>
+            </div>
+            <ul class="league-chart-side-legend" aria-label="Teams on the position chart"></ul>
+          </aside>
         </div>
         <h2 class="league-chart-follow-heading">Points gap to the top</h2>
         <p class="manager-chart-note">Points behind the division leader after each gameweek. The leader is at 0.</p>
-        <div class="league-chart-single">
-          <svg id="league-gap-chart-svg" class="league-season-chart-svg" focusable="false"></svg>
+        <div class="league-chart-row">
+          <div class="league-chart-plot">
+            <svg id="league-gap-chart-svg" class="league-season-chart-svg" focusable="false"></svg>
+          </div>
+          <aside class="league-chart-key">
+            <div class="league-chart-key-actions" role="group" aria-label="Points gap chart teams">
+              <button type="button" class="league-chart-select-all">Select all</button>
+              <button type="button" class="league-chart-deselect-all">Deselect all</button>
+            </div>
+            <ul class="league-chart-side-legend" aria-label="Teams on the points gap chart"></ul>
+          </aside>
         </div>
         <div id="league-chart-tooltip" class="manager-chart-tooltip league-chart-tooltip" role="tooltip" hidden></div>
       </section>
