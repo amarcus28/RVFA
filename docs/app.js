@@ -2372,6 +2372,7 @@ function buildDivisionSeasonSeries(league, data) {
       color: LEAGUE_SEASON_CHART_PALETTE[idx % LEAGUE_SEASON_CHART_PALETTE.length],
       ranks: [],
       points: [],
+      gaps: [],
       markers: [],
     };
   });
@@ -2413,13 +2414,83 @@ function buildDivisionSeasonSeries(league, data) {
       s.ranks.push(better + 1);
       s.points.push(tp);
     }
+
+    let leaderPoints = null;
+
+    for (const s of series) {
+      const tp = s.points.at(-1);
+
+      if (tp != null && (leaderPoints == null || tp > leaderPoints)) {
+        leaderPoints = tp;
+      }
+    }
+
+    for (const s of series) {
+      const tp = s.points.at(-1);
+
+      s.gaps.push(tp == null || leaderPoints == null ? null : leaderPoints - tp);
+    }
   }
 
   const rankScaleMax = league.standings?.length ?? 0;
+  let gapScaleMax = 0;
+
+  for (const s of series) {
+    for (const gap of s.gaps) {
+      if (gap != null && gap > gapScaleMax) {
+        gapScaleMax = gap;
+      }
+    }
+  }
 
   attachMidSeasonDivisionMarkers(series, league.key, gws, swapActive);
 
-  return { gws, series, rankScaleMax };
+  return { gws, series, rankScaleMax, gapScaleMax };
+}
+
+function niceGapStep(rough) {
+  const magnitude = 10 ** Math.floor(Math.log10(Math.max(rough, Number.EPSILON)));
+  const residual = rough / magnitude;
+  let nice = 10;
+
+  if (residual <= 1) {
+    nice = 1;
+  } else if (residual <= 2) {
+    nice = 2;
+  } else if (residual <= 5) {
+    nice = 5;
+  }
+
+  return Math.max(1, nice * magnitude);
+}
+
+function pointsGapAxis(maxGap) {
+  const gap = Math.max(0, Math.round(Number(maxGap) || 0));
+
+  if (gap <= 0) {
+    return { scaleMax: 0, ticks: [0] };
+  }
+
+  const padded = gap * 1.12;
+  let step = niceGapStep(padded / 6);
+  let scaleMax = Math.ceil((padded - 1e-9) / step) * step;
+
+  while (scaleMax / step > 8) {
+    step = niceGapStep(step * 2);
+    scaleMax = Math.ceil((padded - 1e-9) / step) * step;
+  }
+
+  if (scaleMax - gap < Math.max(1, step * 0.2)) {
+    scaleMax += step;
+  }
+
+  const ticks = [];
+
+  for (let value = 0; value <= scaleMax + step * 0.001; value += step) {
+    ticks.push(Math.round(value));
+  }
+
+  return { scaleMax, ticks };
 }
 
 function normalizeToUnitInterval(values, invert) {
@@ -2480,6 +2551,58 @@ function linePathLeagueSeries(gws, norms, xAt, yAt) {
   return parts.join(" ");
 }
 
+function leagueChartSeriesPaths(series, gws, valuesFor, toT, xAt, yAt, strokeW) {
+  return series
+    .map((s) => {
+      const norms = valuesFor(s).map((value) => (value == null ? null : toT(value)));
+      const d = linePathLeagueSeries(gws, norms, xAt, yAt);
+
+      if (!d) {
+        return "";
+      }
+
+      return `<path class="league-chart-line" data-entry-id="${escapeHtml(String(s.entryId))}" d="${d}" fill="none" stroke="${escapeHtml(s.color)}" stroke-width="${strokeW}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    })
+    .join("");
+}
+
+function leagueChartSwapMarkers(series, gws, valuesFor, toT, xAt, yAt, swapTip) {
+  return series
+    .flatMap((s) =>
+      (s.markers ?? []).map((m) => {
+        const gi = gws.indexOf(m.gw);
+
+        if (gi < 0) {
+          return "";
+        }
+
+        const value = valuesFor(s)[gi];
+
+        if (value == null) {
+          return "";
+        }
+
+        const t = toT(value);
+
+        if (t == null) {
+          return "";
+        }
+
+        const cx = xAt(m.gw);
+        const cy = yAt(t);
+        const accent = m.label === "P" ? "#4ade80" : "#f87171";
+        const tip = swapTip[m.label] ?? "";
+
+        return `<g class="league-chart-swap-marker" data-entry-id="${escapeHtml(String(s.entryId))}">
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" fill="#0f172a" stroke="${accent}" stroke-width="2"/>
+        <text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${accent}" font-size="10" font-weight="800" font-family="system-ui,-apple-system,BlinkMacSystemFont,sans-serif">${escapeHtml(m.label)}</text>
+        <title>${escapeHtml(tip)}</title>
+      </g>`;
+      }),
+    )
+    .join("");
+}
+
 function applyLeagueChartSeriesToggle(section, toggle) {
   const id = toggle.dataset.entryId;
 
@@ -2502,11 +2625,34 @@ function applyLeagueChartSeriesToggle(section, toggle) {
   }
 }
 
-function wireLeagueChartLegend(section) {
+function syncLeagueTeamsToggle(section) {
+  const toggle = section.querySelector(".league-chart-teams-toggle");
+  const boxes = [...section.querySelectorAll(".league-chart-series-toggle")];
+
+  if (!toggle || !boxes.length) {
+    return;
+  }
+
+  const checked = boxes.filter((box) => box.checked);
+
+  if (checked.length === boxes.length) {
+    toggle.textContent = "All teams";
+  } else if (checked.length === 0) {
+    toggle.textContent = "No teams";
+  } else if (checked.length === 1) {
+    const name = checked[0].closest(".manager-chart-legend-item")?.querySelector(".league-chart-team-name")?.textContent?.trim();
+    toggle.textContent = name || "1 team";
+  } else {
+    toggle.textContent = `${checked.length} teams`;
+  }
+}
+
+function wireLeagueChartLegend(section, onToggle) {
   const toggles = [...section.querySelectorAll(".league-chart-series-toggle")];
 
   const onChange = (event) => {
     applyLeagueChartSeriesToggle(section, event.target);
+    onToggle?.();
   };
 
   for (const toggle of toggles) {
@@ -2523,8 +2669,9 @@ function wireLeagueChartLegend(section) {
 
 function renderLeagueSeasonCharts(league, data) {
   const section = document.querySelector("#league-season-charts");
-  const legendEl = document.querySelector("#league-chart-legend");
+  const legendEl = section?.querySelector(".league-chart-teams-list");
   const rankSvg = document.querySelector("#league-rank-chart-svg");
+  const gapSvg = document.querySelector("#league-gap-chart-svg");
   const tooltip = document.querySelector("#league-chart-tooltip");
 
   if (!section || !legendEl || !rankSvg || !tooltip) {
@@ -2550,10 +2697,6 @@ function renderLeagueSeasonCharts(league, data) {
   const pad = { l: 56, r: 26, t: 14, b: 52 };
   const plotW = W - pad.l - pad.r;
   const plotH = H - pad.t - pad.b;
-  const gwMin = gws[0];
-  const gwMax = gws.at(-1);
-  const gwSpan = Math.max(1, gwMax - gwMin);
-  const xAt = (gw) => pad.l + ((gw - gwMin) / gwSpan) * plotW;
   const yAt = (t) => (t == null ? null : pad.t + (1 - t) * plotH);
   const rankToT = (rank) => {
     if (rank == null || rankScaleMax <= 1) {
@@ -2562,8 +2705,13 @@ function renderLeagueSeasonCharts(league, data) {
 
     return (rankScaleMax - rank) / Math.max(1, rankScaleMax - 1);
   };
-
   const strokeW = rankScaleMax > 12 ? 1.55 : 2.1;
+  const chartSvgs = [rankSvg, gapSvg].filter(Boolean);
+  let viewStart = 0;
+  let viewEnd = gws.length - 1;
+  let viewGws = gws;
+  let xAt = (gw) => pad.l + ((Number(gw) - gws[0]) / Math.max(1, gws.at(-1) - gws[0])) * plotW;
+  let crosshairs = [];
 
   legendEl.innerHTML = series
     .map(
@@ -2572,20 +2720,11 @@ function renderLeagueSeasonCharts(league, data) {
         <label class="manager-chart-legend-label">
           <input type="checkbox" class="league-chart-series-toggle manager-chart-series-toggle" checked data-entry-id="${escapeHtml(String(s.entryId))}" />
           <span class="manager-chart-swatch" style="background:${escapeHtml(s.color)}" aria-hidden="true"></span>
-          ${teamLink(s.entryId, s.label)}
+          <span class="league-chart-team-name">${escapeHtml(s.label)}</span>
         </label>
       </li>`,
     )
     .join("");
-
-  const xTicks = [];
-  const tickStep = gwSpan > 18 ? 2 : 1;
-
-  for (let g = gwMin; g <= gwMax; g += tickStep) {
-    xTicks.push(
-      `<text x="${xAt(g).toFixed(1)}" y="${H - 24}" text-anchor="middle" fill="#64748b" font-size="11">${g}</text>`,
-    );
-  }
 
   let rankYTicks = "";
 
@@ -2608,19 +2747,6 @@ function renderLeagueSeasonCharts(league, data) {
       .join("");
   }
 
-  const rankChartInner = series
-    .map((s) => {
-      const norms = s.ranks.map((r) => (r == null ? null : rankToT(r)));
-      const d = linePathLeagueSeries(gws, norms, xAt, yAt);
-
-      if (!d) {
-        return "";
-      }
-
-      return `<path class="league-chart-line" data-entry-id="${escapeHtml(String(s.entryId))}" d="${d}" fill="none" stroke="${escapeHtml(s.color)}" stroke-width="${strokeW}" stroke-linejoin="round" stroke-linecap="round"/>`;
-    })
-    .join("");
-
   const swapTip =
     league.key === "premier-league"
       ? {
@@ -2632,58 +2758,129 @@ function renderLeagueSeasonCharts(league, data) {
           R: "Relegated from Premier League after GW19",
         };
 
-  const swapMarkersHtml = series
-    .flatMap((s) =>
-      (s.markers ?? []).map((m) => {
-        const gi = gws.indexOf(m.gw);
+  const paint = () => {
+    viewGws = gws.slice(viewStart, viewEnd + 1);
+    const gwMin = viewGws[0];
+    const gwMax = viewGws.at(-1);
+    const gwSpan = Math.max(1, gwMax - gwMin);
+    xAt = (gw) => pad.l + ((gw - gwMin) / gwSpan) * plotW;
 
-        if (gi < 0) {
+    const viewSeries = series.map((s) => ({
+      ...s,
+      ranks: s.ranks.slice(viewStart, viewEnd + 1),
+      gaps: s.gaps.slice(viewStart, viewEnd + 1),
+      markers: (s.markers ?? []).filter((marker) => marker.gw >= gwMin && marker.gw <= gwMax),
+    }));
+
+    const selectedIds = new Set(
+      [...section.querySelectorAll(".league-chart-series-toggle:checked")]
+        .map((toggle) => toggle.dataset.entryId)
+        .filter(Boolean),
+    );
+    let viewGapMax = 0;
+
+    for (let i = viewStart; i <= viewEnd; i += 1) {
+      for (const s of series) {
+        if (!selectedIds.has(String(s.entryId))) {
+          continue;
+        }
+
+        const gap = s.gaps[i];
+
+        if (gap != null && gap > viewGapMax) {
+          viewGapMax = gap;
+        }
+      }
+    }
+
+    const gapAxis = pointsGapAxis(viewGapMax);
+    const gapToT = (gap) => {
+      if (gap == null || !Number.isFinite(Number(gap))) {
+        return null;
+      }
+
+      if (gapAxis.scaleMax <= 0) {
+        return 1;
+      }
+
+      return (gapAxis.scaleMax - Number(gap)) / gapAxis.scaleMax;
+    };
+
+    const xTicks = [];
+    const tickStep = gwSpan > 18 ? 2 : 1;
+
+    for (let g = gwMin; g <= gwMax; g += tickStep) {
+      xTicks.push(
+        `<text x="${xAt(g).toFixed(1)}" y="${H - 24}" text-anchor="middle" fill="#64748b" font-size="11">${g}</text>`,
+      );
+    }
+
+    const gapYTicks = gapAxis.ticks
+      .map((gap) => {
+        const y = yAt(gapToT(gap));
+
+        if (y == null) {
           return "";
         }
 
-        const rank = s.ranks[gi];
+        const yPos = y.toFixed(1);
 
-        if (rank == null) {
-          return "";
-        }
+        return `<line class="league-chart-gridline" x1="${pad.l}" y1="${yPos}" x2="${(pad.l + plotW).toFixed(1)}" y2="${yPos}"/>
+        <text x="${pad.l - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11">${formatCount(gap)}</text>`;
+      })
+      .join("");
 
-        const t = rankToT(rank);
-
-        if (t == null) {
-          return "";
-        }
-
-        const cx = xAt(m.gw);
-        const cy = yAt(t);
-        const accent = m.label === "P" ? "#4ade80" : "#f87171";
-        const fillBg = "#0f172a";
-        const tip = swapTip[m.label] ?? "";
-
-        return `<g class="league-chart-swap-marker" data-entry-id="${escapeHtml(String(s.entryId))}">
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" fill="${fillBg}" stroke="${accent}" stroke-width="2"/>
-        <text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${accent}" font-size="10" font-weight="800" font-family="system-ui,-apple-system,BlinkMacSystemFont,sans-serif">${escapeHtml(m.label)}</text>
-        <title>${escapeHtml(tip)}</title>
-      </g>`;
-      }),
-    )
-    .join("");
-
-  rankSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  rankSvg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-  rankSvg.setAttribute("role", "img");
-  rankSvg.setAttribute(
-    "aria-label",
-    "Line chart of league position history by gameweek for each manager in this division",
-  );
-  rankSvg.innerHTML = `
+    const xTickMarkup = xTicks.join("");
+    const chartFrame = (yTicks, lines, markers) => `
+    <rect class="league-chart-brush" x="${pad.l}" y="${pad.t}" width="0" height="${plotH}" rx="2" opacity="0" pointer-events="none"/>
     <line class="league-chart-crosshair" x1="0" y1="${pad.t}" x2="0" y2="${pad.t + plotH}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" opacity="0" pointer-events="none"/>
-    ${rankYTicks}
-    ${rankChartInner}
-    ${xTicks.join("")}
-    ${swapMarkersHtml}
+    ${yTicks}
+    ${lines}
+    ${xTickMarkup}
+    ${markers}
   `;
 
-  const rankCross = rankSvg.querySelector(".league-chart-crosshair");
+    const paintChart = (svg, ariaLabel, yTicks, lines, markers) => {
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", ariaLabel);
+      svg.classList.remove("is-brushing");
+      svg.innerHTML = chartFrame(yTicks, lines, markers);
+    };
+
+    paintChart(
+      rankSvg,
+      "Line chart of league position history by gameweek for each manager in this division. Drag to focus on a gameweek range.",
+      rankYTicks,
+      leagueChartSeriesPaths(viewSeries, viewGws, (s) => s.ranks, rankToT, xAt, yAt, strokeW),
+      leagueChartSwapMarkers(viewSeries, viewGws, (s) => s.ranks, rankToT, xAt, yAt, swapTip),
+    );
+
+    if (gapSvg) {
+      paintChart(
+        gapSvg,
+        "Line chart of points behind the division leader by gameweek for each manager in this division. Drag to focus on a gameweek range.",
+        gapYTicks,
+        leagueChartSeriesPaths(viewSeries, viewGws, (s) => s.gaps, gapToT, xAt, yAt, strokeW),
+        leagueChartSwapMarkers(viewSeries, viewGws, (s) => s.gaps, gapToT, xAt, yAt, swapTip),
+      );
+    }
+
+    for (const toggle of section.querySelectorAll(".league-chart-series-toggle")) {
+      applyLeagueChartSeriesToggle(section, toggle);
+    }
+
+    crosshairs = chartSvgs.map((svg) => svg.querySelector(".league-chart-crosshair")).filter(Boolean);
+
+    const resetBtn = section.querySelector(".league-chart-reset-range");
+
+    if (resetBtn) {
+      const filtered = viewStart > 0 || viewEnd < gws.length - 1;
+      resetBtn.hidden = !filtered;
+      resetBtn.textContent = filtered ? `GW ${gws[viewStart]}\u2013${gws[viewEnd]} \u00b7 Reset` : "Reset range";
+    }
+  };
 
   const nearestIndex = (clientX, rect) => {
     const scaleX = rect.width / W;
@@ -2691,9 +2888,9 @@ function renderLeagueSeasonCharts(league, data) {
     const plotWPx = plotW * scaleX;
     const x = clientX - rect.left;
     const ratio = plotWPx > 0 ? Math.min(1, Math.max(0, Number.isFinite(x) ? (x - padLPx) / plotWPx : 0)) : 0;
-    const idx = Math.round(ratio * Math.max(0, gws.length - 1));
+    const idx = Math.round(ratio * Math.max(0, viewGws.length - 1));
 
-    return Math.min(Math.max(0, idx), gws.length - 1);
+    return Math.min(Math.max(0, idx), viewGws.length - 1);
   };
 
   const visibleEntryIds = () =>
@@ -2703,56 +2900,7 @@ function renderLeagueSeasonCharts(league, data) {
         .filter(Boolean),
     );
 
-  const showTooltip = (idx, clientX, clientY) => {
-    const gwVal = gws[idx];
-
-    if (rankCross) {
-      const x = xAt(gwVal).toFixed(1);
-      rankCross.setAttribute("opacity", "0.55");
-      rankCross.setAttribute("x1", x);
-      rankCross.setAttribute("x2", x);
-    }
-
-    const allowed = visibleEntryIds();
-    const rows = series
-      .filter((s) => allowed.has(String(s.entryId)))
-      .map((s) => ({
-        label: s.label,
-        entryId: s.entryId,
-        rank: s.ranks[idx],
-        pts: s.points[idx],
-      }))
-      .filter((row) => row.rank != null || row.pts != null)
-      .sort((a, b) => {
-        const ar = a.rank ?? 9999;
-        const br = b.rank ?? 9999;
-
-        if (ar !== br) {
-          return ar - br;
-        }
-
-        const ap = a.pts ?? -1;
-        const bp = b.pts ?? -1;
-
-        return bp - ap;
-      });
-
-    const dl =
-      rows.length === 0
-        ? '<div class="league-chart-tooltip-empty">No data for this gameweek.</div>'
-        : `<dl class="manager-chart-tooltip-dl league-chart-tooltip-dl">${rows
-            .map((row) => {
-              const r = row.rank != null ? formatCount(row.rank) : "—";
-              const p = row.pts != null ? formatCount(row.pts) : "—";
-
-              return `<div><dt>${teamLink(row.entryId, row.label)}</dt><dd>Rank ${escapeHtml(r)} · ${escapeHtml(p)} pts</dd></div>`;
-            })
-            .join("")}</dl>`;
-
-    tooltip.innerHTML = `
-      <div class="manager-chart-tooltip-title">GW\u00A0${escapeHtml(String(gwVal))}</div>
-      ${dl}
-    `;
+  const placeTooltip = (clientX, clientY) => {
     tooltip.hidden = false;
     tooltip.style.position = "fixed";
     const tw = tooltip.offsetWidth;
@@ -2777,27 +2925,259 @@ function renderLeagueSeasonCharts(league, data) {
     tooltip.style.top = `${top}px`;
   };
 
+  const showTooltip = (localIdx, clientX, clientY) => {
+    const idx = viewStart + localIdx;
+    const gwVal = gws[idx];
+
+    const x = xAt(gwVal).toFixed(1);
+
+    for (const cross of crosshairs) {
+      cross.setAttribute("opacity", "0.55");
+      cross.setAttribute("x1", x);
+      cross.setAttribute("x2", x);
+    }
+
+    const allowed = visibleEntryIds();
+    const rows = series
+      .filter((s) => allowed.has(String(s.entryId)))
+      .map((s) => ({
+        label: s.label,
+        entryId: s.entryId,
+        rank: s.ranks[idx],
+        pts: s.points[idx],
+        gap: s.gaps[idx],
+      }))
+      .filter((row) => row.rank != null || row.pts != null || row.gap != null)
+      .sort((a, b) => {
+        const ar = a.rank ?? 9999;
+        const br = b.rank ?? 9999;
+
+        if (ar !== br) {
+          return ar - br;
+        }
+
+        const ap = a.pts ?? -1;
+        const bp = b.pts ?? -1;
+
+        return bp - ap;
+      });
+
+    const dl =
+      rows.length === 0
+        ? '<div class="league-chart-tooltip-empty">No data for this gameweek.</div>'
+        : `<dl class="manager-chart-tooltip-dl league-chart-tooltip-dl">${rows
+            .map((row) => {
+              const r = row.rank != null ? formatCount(row.rank) : "—";
+              const p = row.pts != null ? formatCount(row.pts) : "—";
+              const behind = row.gap != null ? `${formatCount(row.gap)} behind` : "—";
+
+              return `<div><dt>${teamLink(row.entryId, row.label)}</dt><dd>Rank ${escapeHtml(r)} · ${escapeHtml(p)} pts · ${escapeHtml(behind)}</dd></div>`;
+            })
+            .join("")}</dl>`;
+
+    tooltip.innerHTML = `
+      <div class="manager-chart-tooltip-title">GW\u00A0${escapeHtml(String(gwVal))}</div>
+      ${dl}
+    `;
+    placeTooltip(clientX, clientY);
+  };
+
+  const showRangeTooltip = (localA, localB, clientX, clientY) => {
+    const gwA = viewGws[Math.min(localA, localB)];
+    const gwB = viewGws[Math.max(localA, localB)];
+    const title = gwA === gwB ? `GW\u00A0${gwA}` : `GW\u00A0${gwA}\u2013${gwB}`;
+
+    tooltip.innerHTML = `<div class="manager-chart-tooltip-title">${escapeHtml(title)}</div>`;
+    placeTooltip(clientX, clientY);
+  };
+
   const hideTooltip = () => {
-    if (rankCross) {
-      rankCross.setAttribute("opacity", "0");
+    for (const cross of crosshairs) {
+      cross.setAttribute("opacity", "0");
     }
 
     tooltip.hidden = true;
   };
 
+  const showBrush = (localA, localB) => {
+    const lo = Math.min(localA, localB);
+    const hi = Math.max(localA, localB);
+    const gwMin = viewGws[0];
+    const gwMax = viewGws.at(-1);
+    const gwSpan = Math.max(1, gwMax - gwMin);
+    const halfSlot = gwMax === gwMin ? plotW / 2 : plotW / gwSpan / 2;
+    let left = Math.min(xAt(viewGws[lo]), xAt(viewGws[hi])) - halfSlot;
+    let right = Math.max(xAt(viewGws[lo]), xAt(viewGws[hi])) + halfSlot;
+    left = Math.max(pad.l, left);
+    right = Math.min(pad.l + plotW, right);
+
+    for (const svg of chartSvgs) {
+      svg.classList.add("is-brushing");
+      const brush = svg.querySelector(".league-chart-brush");
+
+      if (!brush) {
+        continue;
+      }
+
+      brush.setAttribute("x", left.toFixed(1));
+      brush.setAttribute("y", String(pad.t));
+      brush.setAttribute("width", Math.max(1, right - left).toFixed(1));
+      brush.setAttribute("height", String(plotH));
+      brush.setAttribute("opacity", "1");
+    }
+  };
+
+  const clearBrush = () => {
+    for (const svg of chartSvgs) {
+      svg.classList.remove("is-brushing");
+      const brush = svg.querySelector(".league-chart-brush");
+
+      if (brush) {
+        brush.setAttribute("opacity", "0");
+      }
+    }
+  };
+
+  const setView = (start, end) => {
+    const nextStart = Math.max(0, Math.min(start, end));
+    const nextEnd = Math.min(gws.length - 1, Math.max(start, end));
+
+    if (nextEnd <= nextStart || (nextStart === viewStart && nextEnd === viewEnd)) {
+      return;
+    }
+
+    viewStart = nextStart;
+    viewEnd = nextEnd;
+    hideTooltip();
+    paint();
+  };
+
+  /** @type {{ svg: SVGSVGElement, pointerId: number, startClientX: number, startIdx: number, moved: boolean } | null} */
+  let drag = null;
+
+  const onDown = (event) => {
+    if (event.button !== 0) {
+      return;
+    }
+
+    const svg = event.currentTarget;
+    const rect = svg.getBoundingClientRect();
+    drag = {
+      svg,
+      pointerId: event.pointerId,
+      startClientX: event.clientX,
+      startIdx: nearestIndex(event.clientX, rect),
+      moved: false,
+    };
+
+    try {
+      svg.setPointerCapture(event.pointerId);
+    } catch {
+      // Capture needs an active pointer. Dragging still tracks this chart.
+    }
+
+    showTooltip(drag.startIdx, event.clientX, event.clientY);
+  };
+
   const onMove = (event) => {
-    const rect = rankSvg.getBoundingClientRect();
-    const idx = nearestIndex(event.clientX, rect);
+    const svg = event.currentTarget;
+
+    if (drag && drag.svg === svg && event.pointerId === drag.pointerId) {
+      if (Math.abs(event.clientX - drag.startClientX) > 5) {
+        drag.moved = true;
+      }
+
+      if (drag.moved) {
+        const idx = nearestIndex(event.clientX, svg.getBoundingClientRect());
+
+        for (const cross of crosshairs) {
+          cross.setAttribute("opacity", "0");
+        }
+
+        showBrush(drag.startIdx, idx);
+        showRangeTooltip(drag.startIdx, idx, event.clientX, event.clientY);
+
+        return;
+      }
+    }
+
+    if (drag) {
+      return;
+    }
+
+    const idx = nearestIndex(event.clientX, svg.getBoundingClientRect());
     showTooltip(idx, event.clientX, event.clientY);
   };
 
-  const onLeave = () => hideTooltip();
+  const onUp = (event) => {
+    if (!drag || event.pointerId !== drag.pointerId || event.currentTarget !== drag.svg) {
+      return;
+    }
 
-  rankSvg.addEventListener("pointermove", onMove);
-  rankSvg.addEventListener("pointerleave", onLeave);
-  rankSvg.addEventListener("pointerdown", onMove);
+    const svg = drag.svg;
+    const endIdx = nearestIndex(event.clientX, svg.getBoundingClientRect());
+    const moved = drag.moved;
+    const startIdx = drag.startIdx;
+    drag = null;
+    clearBrush();
 
-  const removeLegend = wireLeagueChartLegend(section);
+    try {
+      if (svg.hasPointerCapture?.(event.pointerId)) {
+        svg.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // Already released.
+    }
+
+    if (moved) {
+      const a = viewStart + Math.min(startIdx, endIdx);
+      const b = viewStart + Math.max(startIdx, endIdx);
+
+      if (b > a) {
+        setView(a, b);
+
+        return;
+      }
+    }
+
+    showTooltip(endIdx, event.clientX, event.clientY);
+  };
+
+  const onLeave = (event) => {
+    if (drag && drag.svg === event.currentTarget) {
+      return;
+    }
+
+    if (!drag) {
+      hideTooltip();
+    }
+  };
+
+  const onDblClick = (event) => {
+    event.preventDefault();
+
+    if (viewStart !== 0 || viewEnd !== gws.length - 1) {
+      drag = null;
+      clearBrush();
+      setView(0, gws.length - 1);
+    }
+  };
+
+  for (const svg of chartSvgs) {
+    svg.addEventListener("pointerdown", onDown);
+    svg.addEventListener("pointermove", onMove);
+    svg.addEventListener("pointerup", onUp);
+    svg.addEventListener("pointercancel", onUp);
+    svg.addEventListener("pointerleave", onLeave);
+    svg.addEventListener("dblclick", onDblClick);
+  }
+
+  const refreshSeries = () => {
+    syncLeagueTeamsToggle(section);
+    paint();
+  };
+
+  const removeLegend = wireLeagueChartLegend(section, refreshSeries);
 
   const selectAllBtn = section.querySelector(".league-chart-select-all");
   const deselectAllBtn = section.querySelector(".league-chart-deselect-all");
@@ -2811,6 +3191,8 @@ function renderLeagueSeasonCharts(league, data) {
         toggle.checked = checked;
         applyLeagueChartSeriesToggle(section, toggle);
       }
+
+      refreshSeries();
     };
 
     const onSelectAll = () => applyAllChecked(true);
@@ -2825,15 +3207,81 @@ function renderLeagueSeasonCharts(league, data) {
     };
   }
 
+  const teamsToggle = section.querySelector(".league-chart-teams-toggle");
+  const teamsPanel = section.querySelector(".league-chart-teams-panel");
+
+  const setTeamsOpen = (open) => {
+    if (!teamsPanel || !teamsToggle) {
+      return;
+    }
+
+    teamsPanel.hidden = !open;
+    teamsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  const onTeamsToggle = (event) => {
+    event.stopPropagation();
+    setTeamsOpen(teamsPanel?.hidden !== false);
+  };
+
+  const onTeamsDocClick = (event) => {
+    if (!teamsPanel || teamsPanel.hidden) {
+      return;
+    }
+
+    const target = event.target;
+
+    if (target instanceof Node && (teamsPanel.contains(target) || teamsToggle?.contains(target))) {
+      return;
+    }
+
+    setTeamsOpen(false);
+  };
+
+  const onTeamsKey = (event) => {
+    if (event.key === "Escape") {
+      setTeamsOpen(false);
+    }
+  };
+
+  teamsToggle?.addEventListener("click", onTeamsToggle);
+  document.addEventListener("click", onTeamsDocClick);
+  document.addEventListener("keydown", onTeamsKey);
+
+  const resetBtn = section.querySelector(".league-chart-reset-range");
+
+  const onReset = () => {
+    drag = null;
+    clearBrush();
+    setView(0, gws.length - 1);
+  };
+
+  resetBtn?.addEventListener("click", onReset);
+
   section._leagueChartTeardown = () => {
     removeLegend();
     removeBulkSeriesHandlers();
-    rankSvg.removeEventListener("pointermove", onMove);
-    rankSvg.removeEventListener("pointerleave", onLeave);
-    rankSvg.removeEventListener("pointerdown", onMove);
+    resetBtn?.removeEventListener("click", onReset);
+    teamsToggle?.removeEventListener("click", onTeamsToggle);
+    document.removeEventListener("click", onTeamsDocClick);
+    document.removeEventListener("keydown", onTeamsKey);
+    setTeamsOpen(false);
+    drag = null;
+
+    for (const svg of chartSvgs) {
+      svg.removeEventListener("pointerdown", onDown);
+      svg.removeEventListener("pointermove", onMove);
+      svg.removeEventListener("pointerup", onUp);
+      svg.removeEventListener("pointercancel", onUp);
+      svg.removeEventListener("pointerleave", onLeave);
+      svg.removeEventListener("dblclick", onDblClick);
+      svg.classList.remove("is-brushing");
+    }
+
     hideTooltip();
   };
 
+  paint();
   section.hidden = false;
 }
 

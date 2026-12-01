@@ -1075,20 +1075,41 @@ caption.standings-prize-caption {
   min-width: 0;
 }
 
+.league-chart-follow-heading {
+  margin: 32px 0 6px;
+}
+
 .league-season-chart-svg {
   display: block;
   width: 100%;
   height: auto;
   touch-action: none;
+  cursor: crosshair;
+}
+
+.league-season-chart-svg.is-brushing {
+  cursor: ew-resize;
+}
+
+.league-chart-brush {
+  fill: rgba(56, 189, 248, 0.18);
+  stroke: rgba(125, 211, 252, 0.9);
+  stroke-width: 1px;
+}
+
+.league-chart-gridline {
+  stroke: rgba(148, 163, 184, 0.28);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.league-chart-brush-note {
+  margin: -4px 0 8px;
 }
 
 .league-season-chart-svg .league-chart-swap-marker circle {
   fill: #0f172a;
   stroke-width: 2px;
-}
-
-.league-chart-legend {
-  margin-bottom: 12px;
 }
 
 .league-chart-legend-actions {
@@ -1101,7 +1122,7 @@ caption.standings-prize-caption {
   color: #94a3b8;
 }
 
-.league-chart-legend-actions button {
+.league-chart-legend-actions button:not(.league-chart-teams-toggle) {
   padding: 2px 0;
   margin: 0;
   border: none;
@@ -1121,7 +1142,7 @@ caption.standings-prize-caption {
     text-decoration-color 0.14s ease;
 }
 
-.league-chart-legend-actions button:hover {
+.league-chart-legend-actions button:not(.league-chart-teams-toggle):hover {
   color: #bae6fd;
   text-decoration-color: rgba(186, 230, 253, 0.45);
 }
@@ -1133,7 +1154,7 @@ caption.standings-prize-caption {
   text-decoration: none;
 }
 
-.league-chart-legend-actions .league-chart-select-all::after {
+.league-chart-legend-actions .league-chart-reset-range::before {
   content: "";
   display: inline-block;
   width: 1px;
@@ -1141,6 +1162,104 @@ caption.standings-prize-caption {
   margin: 0 10px;
   vertical-align: -0.12em;
   background: rgba(148, 163, 184, 0.45);
+}
+
+.league-chart-teams {
+  position: relative;
+}
+
+.league-chart-teams-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 16rem;
+  padding: 6px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.league-chart-teams-toggle::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12em) rotate(45deg);
+  flex-shrink: 0;
+}
+
+.league-chart-teams-toggle[aria-expanded="true"]::after {
+  transform: translateY(0.12em) rotate(225deg);
+}
+
+.league-chart-teams-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: min(280px, 78vw);
+  max-height: min(360px, 62vh);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 16px;
+  background: #0f172a;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.league-chart-teams-bulk {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 2px 8px 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  margin-bottom: 6px;
+}
+
+.league-chart-teams-bulk .league-chart-select-all::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.95em;
+  margin: 0 10px;
+  vertical-align: -0.12em;
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.league-chart-teams-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.league-chart-teams-list .manager-chart-legend-label {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: #e2e8f0;
+}
+
+.league-chart-team-name {
+  font-weight: 600;
+}
+
+.league-chart-teams-list .manager-chart-legend-label:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+@media (max-width: 640px) {
+  .league-chart-teams-panel {
+    right: auto;
+    left: 0;
+  }
 }
 
 .league-chart-tooltip {
