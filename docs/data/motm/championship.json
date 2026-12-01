@@ -28,7 +28,10 @@
         },
         {
           "month": "November",
-          "gameweeks": "10-12"
+          "gameweeks": "10-12",
+          "team": "Wahey FC",
+          "manager": "Garrett Levy",
+          "entryId": 5263111
         },
         {
           "month": "December",
