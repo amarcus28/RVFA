@@ -2,7 +2,7 @@ name: Update FPL data
 
 on:
   schedule:
-    - cron: "00 01 * * *" # Daily at 01:17 UTC
+    - cron: "30 00 * * *" # Daily at 00:30 UTC, 4:30pm PST
   workflow_dispatch:
 
 permissions:
