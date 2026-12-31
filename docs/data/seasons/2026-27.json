@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T05:21:12.661Z",
+  "generatedAt": "2026-12-31T06:57:16.976Z",
   "season": "2026-27",
   "seasonName": "2026/27",
   "currentGameweek": 18,
-  "totalPlayers": 11512013,
+  "totalPlayers": 11512327,
   "playerLookup": {
     "1": {
       "webName": "Raya",
@@ -16699,6 +16699,165 @@
   ],
   "combinedStandings": [
     {
+      "entryId": 2294004,
+      "divisions": [
+        "premier-league"
+      ],
+      "totalPoints": 1193,
+      "rank": 103414,
+      "gameweeks": [
+        {
+          "event": 1,
+          "points": 69,
+          "totalPoints": 69,
+          "transferCost": 0,
+          "activeChip": "bboost"
+        },
+        {
+          "event": 2,
+          "points": 121,
+          "totalPoints": 190,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 3,
+          "points": 54,
+          "totalPoints": 244,
+          "transferCost": 0,
+          "activeChip": "3xc"
+        },
+        {
+          "event": 4,
+          "points": 77,
+          "totalPoints": 321,
+          "transferCost": 0,
+          "activeChip": "freehit"
+        },
+        {
+          "event": 5,
+          "points": 46,
+          "totalPoints": 367,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 6,
+          "points": 45,
+          "totalPoints": 412,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 7,
+          "points": 77,
+          "totalPoints": 489,
+          "transferCost": 0,
+          "activeChip": "wildcard"
+        },
+        {
+          "event": 8,
+          "points": 39,
+          "totalPoints": 528,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 9,
+          "points": 68,
+          "totalPoints": 596,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 10,
+          "points": 67,
+          "totalPoints": 663,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 11,
+          "points": 31,
+          "totalPoints": 694,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 12,
+          "points": 68,
+          "totalPoints": 762,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 13,
+          "points": 59,
+          "totalPoints": 821,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 14,
+          "points": 57,
+          "totalPoints": 878,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 15,
+          "points": 79,
+          "totalPoints": 957,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 16,
+          "points": 90,
+          "totalPoints": 1047,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 17,
+          "points": 69,
+          "totalPoints": 1116,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 18,
+          "points": 77,
+          "totalPoints": 1193,
+          "transferCost": 0,
+          "activeChip": null
+        }
+      ],
+      "chips": [
+        {
+          "name": "bboost",
+          "time": "2026-08-17T14:52:37.800127Z",
+          "event": 1
+        },
+        {
+          "name": "3xc",
+          "time": "2026-09-03T14:35:48.308874Z",
+          "event": 3
+        },
+        {
+          "name": "freehit",
+          "time": "2026-09-09T15:52:34.705549Z",
+          "event": 4
+        },
+        {
+          "name": "wildcard",
+          "time": "2026-10-16T18:46:46.072401Z",
+          "event": 7
+        }
+      ],
+      "rvfaRank": 1
+    },
+    {
       "entryId": 3422243,
       "divisions": [
         "championship"
@@ -16855,7 +17014,156 @@
           "event": 18
         }
       ],
-      "rvfaRank": 1
+      "rvfaRank": 2
+    },
+    {
+      "entryId": 1561644,
+      "divisions": [
+        "premier-league"
+      ],
+      "totalPoints": 1156,
+      "rank": 354541,
+      "gameweeks": [
+        {
+          "event": 1,
+          "points": 41,
+          "totalPoints": 41,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 2,
+          "points": 104,
+          "totalPoints": 145,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 3,
+          "points": 71,
+          "totalPoints": 216,
+          "transferCost": 0,
+          "activeChip": "bboost"
+        },
+        {
+          "event": 4,
+          "points": 99,
+          "totalPoints": 315,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 5,
+          "points": 48,
+          "totalPoints": 363,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 6,
+          "points": 67,
+          "totalPoints": 430,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 7,
+          "points": 97,
+          "totalPoints": 527,
+          "transferCost": 0,
+          "activeChip": "3xc"
+        },
+        {
+          "event": 8,
+          "points": 34,
+          "totalPoints": 561,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 9,
+          "points": 49,
+          "totalPoints": 610,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 10,
+          "points": 75,
+          "totalPoints": 685,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 11,
+          "points": 32,
+          "totalPoints": 717,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 12,
+          "points": 57,
+          "totalPoints": 774,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 13,
+          "points": 49,
+          "totalPoints": 823,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 14,
+          "points": 59,
+          "totalPoints": 882,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 15,
+          "points": 50,
+          "totalPoints": 932,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 16,
+          "points": 97,
+          "totalPoints": 1029,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 17,
+          "points": 64,
+          "totalPoints": 1093,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 18,
+          "points": 63,
+          "totalPoints": 1156,
+          "transferCost": 0,
+          "activeChip": null
+        }
+      ],
+      "chips": [
+        {
+          "name": "bboost",
+          "time": "2026-09-03T18:21:11.652911Z",
+          "event": 3
+        },
+        {
+          "name": "3xc",
+          "time": "2026-10-16T16:15:40.670497Z",
+          "event": 7
+        }
+      ],
+      "rvfaRank": 3
     },
     {
       "entryId": 4941454,
@@ -17004,166 +17312,7 @@
           "event": 3
         }
       ],
-      "rvfaRank": 2
-    },
-    {
-      "entryId": 2294004,
-      "divisions": [
-        "premier-league"
-      ],
-      "totalPoints": 1139,
-      "rank": 96440,
-      "gameweeks": [
-        {
-          "event": 1,
-          "points": 69,
-          "totalPoints": 69,
-          "transferCost": 0,
-          "activeChip": "bboost"
-        },
-        {
-          "event": 2,
-          "points": 121,
-          "totalPoints": 190,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 3,
-          "points": 54,
-          "totalPoints": 244,
-          "transferCost": 0,
-          "activeChip": "3xc"
-        },
-        {
-          "event": 4,
-          "points": 77,
-          "totalPoints": 321,
-          "transferCost": 0,
-          "activeChip": "freehit"
-        },
-        {
-          "event": 5,
-          "points": 46,
-          "totalPoints": 367,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 6,
-          "points": 45,
-          "totalPoints": 412,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 7,
-          "points": 77,
-          "totalPoints": 489,
-          "transferCost": 0,
-          "activeChip": "wildcard"
-        },
-        {
-          "event": 8,
-          "points": 39,
-          "totalPoints": 528,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 9,
-          "points": 68,
-          "totalPoints": 596,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 10,
-          "points": 67,
-          "totalPoints": 663,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 11,
-          "points": 31,
-          "totalPoints": 694,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 12,
-          "points": 68,
-          "totalPoints": 762,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 13,
-          "points": 59,
-          "totalPoints": 821,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 14,
-          "points": 57,
-          "totalPoints": 878,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 15,
-          "points": 79,
-          "totalPoints": 957,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 16,
-          "points": 90,
-          "totalPoints": 1047,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 17,
-          "points": 69,
-          "totalPoints": 1116,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 18,
-          "points": 77,
-          "totalPoints": 1193,
-          "transferCost": 0,
-          "activeChip": null
-        }
-      ],
-      "chips": [
-        {
-          "name": "bboost",
-          "time": "2026-08-17T14:52:37.800127Z",
-          "event": 1
-        },
-        {
-          "name": "3xc",
-          "time": "2026-09-03T14:35:48.308874Z",
-          "event": 3
-        },
-        {
-          "name": "freehit",
-          "time": "2026-09-09T15:52:34.705549Z",
-          "event": 4
-        },
-        {
-          "name": "wildcard",
-          "time": "2026-10-16T18:46:46.072401Z",
-          "event": 7
-        }
-      ],
-      "rvfaRank": 3
+      "rvfaRank": 4
     },
     {
       "entryId": 436383,
@@ -17320,155 +17469,6 @@
           "name": "freehit",
           "time": "2026-12-03T16:28:49.127416Z",
           "event": 14
-        }
-      ],
-      "rvfaRank": 4
-    },
-    {
-      "entryId": 1561644,
-      "divisions": [
-        "premier-league"
-      ],
-      "totalPoints": 1120,
-      "rank": 204707,
-      "gameweeks": [
-        {
-          "event": 1,
-          "points": 41,
-          "totalPoints": 41,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 2,
-          "points": 104,
-          "totalPoints": 145,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 3,
-          "points": 71,
-          "totalPoints": 216,
-          "transferCost": 0,
-          "activeChip": "bboost"
-        },
-        {
-          "event": 4,
-          "points": 99,
-          "totalPoints": 315,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 5,
-          "points": 48,
-          "totalPoints": 363,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 6,
-          "points": 67,
-          "totalPoints": 430,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 7,
-          "points": 97,
-          "totalPoints": 527,
-          "transferCost": 0,
-          "activeChip": "3xc"
-        },
-        {
-          "event": 8,
-          "points": 34,
-          "totalPoints": 561,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 9,
-          "points": 49,
-          "totalPoints": 610,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 10,
-          "points": 75,
-          "totalPoints": 685,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 11,
-          "points": 32,
-          "totalPoints": 717,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 12,
-          "points": 57,
-          "totalPoints": 774,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 13,
-          "points": 49,
-          "totalPoints": 823,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 14,
-          "points": 59,
-          "totalPoints": 882,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 15,
-          "points": 50,
-          "totalPoints": 932,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 16,
-          "points": 97,
-          "totalPoints": 1029,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 17,
-          "points": 64,
-          "totalPoints": 1093,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 18,
-          "points": 63,
-          "totalPoints": 1156,
-          "transferCost": 0,
-          "activeChip": null
-        }
-      ],
-      "chips": [
-        {
-          "name": "bboost",
-          "time": "2026-09-03T18:21:11.652911Z",
-          "event": 3
-        },
-        {
-          "name": "3xc",
-          "time": "2026-10-16T16:15:40.670497Z",
-          "event": 7
         }
       ],
       "rvfaRank": 5
@@ -17628,6 +17628,165 @@
       "rvfaRank": 6
     },
     {
+      "entryId": 4152182,
+      "divisions": [
+        "premier-league"
+      ],
+      "totalPoints": 1113,
+      "rank": 976905,
+      "gameweeks": [
+        {
+          "event": 1,
+          "points": 50,
+          "totalPoints": 50,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 2,
+          "points": 105,
+          "totalPoints": 155,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 3,
+          "points": 55,
+          "totalPoints": 210,
+          "transferCost": 0,
+          "activeChip": "3xc"
+        },
+        {
+          "event": 4,
+          "points": 87,
+          "totalPoints": 297,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 5,
+          "points": 51,
+          "totalPoints": 348,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 6,
+          "points": 48,
+          "totalPoints": 396,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 7,
+          "points": 60,
+          "totalPoints": 456,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 8,
+          "points": 68,
+          "totalPoints": 524,
+          "transferCost": 0,
+          "activeChip": "wildcard"
+        },
+        {
+          "event": 9,
+          "points": 52,
+          "totalPoints": 576,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 10,
+          "points": 65,
+          "totalPoints": 641,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 11,
+          "points": 30,
+          "totalPoints": 671,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 12,
+          "points": 45,
+          "totalPoints": 716,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 13,
+          "points": 50,
+          "totalPoints": 766,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 14,
+          "points": 63,
+          "totalPoints": 829,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 15,
+          "points": 83,
+          "totalPoints": 912,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 16,
+          "points": 77,
+          "totalPoints": 989,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 17,
+          "points": 70,
+          "totalPoints": 1059,
+          "transferCost": 0,
+          "activeChip": "bboost"
+        },
+        {
+          "event": 18,
+          "points": 54,
+          "totalPoints": 1113,
+          "transferCost": 0,
+          "activeChip": "freehit"
+        }
+      ],
+      "chips": [
+        {
+          "name": "3xc",
+          "time": "2026-09-04T09:23:44.450210Z",
+          "event": 3
+        },
+        {
+          "name": "wildcard",
+          "time": "2026-10-23T15:30:00.649850Z",
+          "event": 8
+        },
+        {
+          "name": "bboost",
+          "time": "2026-12-26T01:57:17.220290Z",
+          "event": 17
+        },
+        {
+          "name": "freehit",
+          "time": "2026-12-29T14:46:04.419131Z",
+          "event": 18
+        }
+      ],
+      "rvfaRank": 7
+    },
+    {
       "entryId": 425156,
       "divisions": [
         "premier-league"
@@ -17784,7 +17943,320 @@
           "event": 18
         }
       ],
-      "rvfaRank": 7
+      "rvfaRank": 8
+    },
+    {
+      "entryId": 3618251,
+      "divisions": [
+        "premier-league"
+      ],
+      "totalPoints": 1111,
+      "rank": 1011011,
+      "gameweeks": [
+        {
+          "event": 1,
+          "points": 53,
+          "totalPoints": 53,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 2,
+          "points": 53,
+          "totalPoints": 106,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 3,
+          "points": 69,
+          "totalPoints": 175,
+          "transferCost": 0,
+          "activeChip": "freehit"
+        },
+        {
+          "event": 4,
+          "points": 71,
+          "totalPoints": 246,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 5,
+          "points": 42,
+          "totalPoints": 288,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 6,
+          "points": 76,
+          "totalPoints": 364,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 7,
+          "points": 50,
+          "totalPoints": 414,
+          "transferCost": 0,
+          "activeChip": "wildcard"
+        },
+        {
+          "event": 8,
+          "points": 52,
+          "totalPoints": 466,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 9,
+          "points": 62,
+          "totalPoints": 528,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 10,
+          "points": 83,
+          "totalPoints": 611,
+          "transferCost": 0,
+          "activeChip": "bboost"
+        },
+        {
+          "event": 11,
+          "points": 30,
+          "totalPoints": 641,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 12,
+          "points": 62,
+          "totalPoints": 703,
+          "transferCost": 0,
+          "activeChip": "3xc"
+        },
+        {
+          "event": 13,
+          "points": 75,
+          "totalPoints": 778,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 14,
+          "points": 32,
+          "totalPoints": 810,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 15,
+          "points": 83,
+          "totalPoints": 893,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 16,
+          "points": 66,
+          "totalPoints": 959,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 17,
+          "points": 69,
+          "totalPoints": 1028,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 18,
+          "points": 83,
+          "totalPoints": 1111,
+          "transferCost": 0,
+          "activeChip": null
+        }
+      ],
+      "chips": [
+        {
+          "name": "freehit",
+          "time": "2026-09-03T03:37:06.577546Z",
+          "event": 3
+        },
+        {
+          "name": "wildcard",
+          "time": "2026-10-13T04:00:44.748694Z",
+          "event": 7
+        },
+        {
+          "name": "bboost",
+          "time": "2026-11-02T01:30:31.119602Z",
+          "event": 10
+        },
+        {
+          "name": "3xc",
+          "time": "2026-11-27T12:48:55.806688Z",
+          "event": 12
+        }
+      ],
+      "rvfaRank": 9
+    },
+    {
+      "entryId": 4698781,
+      "divisions": [
+        "premier-league"
+      ],
+      "totalPoints": 1093,
+      "rank": 1408108,
+      "gameweeks": [
+        {
+          "event": 1,
+          "points": 51,
+          "totalPoints": 51,
+          "transferCost": 0,
+          "activeChip": "bboost"
+        },
+        {
+          "event": 2,
+          "points": 85,
+          "totalPoints": 136,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 3,
+          "points": 51,
+          "totalPoints": 183,
+          "transferCost": 4,
+          "activeChip": null
+        },
+        {
+          "event": 4,
+          "points": 56,
+          "totalPoints": 239,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 5,
+          "points": 53,
+          "totalPoints": 292,
+          "transferCost": 0,
+          "activeChip": "wildcard"
+        },
+        {
+          "event": 6,
+          "points": 67,
+          "totalPoints": 359,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 7,
+          "points": 68,
+          "totalPoints": 427,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 8,
+          "points": 42,
+          "totalPoints": 469,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 9,
+          "points": 47,
+          "totalPoints": 516,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 10,
+          "points": 64,
+          "totalPoints": 580,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 11,
+          "points": 48,
+          "totalPoints": 628,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 12,
+          "points": 49,
+          "totalPoints": 677,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 13,
+          "points": 52,
+          "totalPoints": 729,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 14,
+          "points": 57,
+          "totalPoints": 786,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 15,
+          "points": 83,
+          "totalPoints": 869,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 16,
+          "points": 79,
+          "totalPoints": 948,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 17,
+          "points": 65,
+          "totalPoints": 1013,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 18,
+          "points": 80,
+          "totalPoints": 1093,
+          "transferCost": 0,
+          "activeChip": "3xc"
+        }
+      ],
+      "chips": [
+        {
+          "name": "bboost",
+          "time": "2026-08-21T14:21:45.391904Z",
+          "event": 1
+        },
+        {
+          "name": "wildcard",
+          "time": "2026-09-18T16:43:47.980050Z",
+          "event": 5
+        },
+        {
+          "name": "3xc",
+          "time": "2026-12-29T15:03:52.162650Z",
+          "event": 18
+        }
+      ],
+      "rvfaRank": 10
     },
     {
       "entryId": 352746,
@@ -17943,166 +18415,7 @@
           "event": 12
         }
       ],
-      "rvfaRank": 8
-    },
-    {
-      "entryId": 4152182,
-      "divisions": [
-        "premier-league"
-      ],
-      "totalPoints": 1085,
-      "rank": 603512,
-      "gameweeks": [
-        {
-          "event": 1,
-          "points": 50,
-          "totalPoints": 50,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 2,
-          "points": 105,
-          "totalPoints": 155,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 3,
-          "points": 55,
-          "totalPoints": 210,
-          "transferCost": 0,
-          "activeChip": "3xc"
-        },
-        {
-          "event": 4,
-          "points": 87,
-          "totalPoints": 297,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 5,
-          "points": 51,
-          "totalPoints": 348,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 6,
-          "points": 48,
-          "totalPoints": 396,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 7,
-          "points": 60,
-          "totalPoints": 456,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 8,
-          "points": 68,
-          "totalPoints": 524,
-          "transferCost": 0,
-          "activeChip": "wildcard"
-        },
-        {
-          "event": 9,
-          "points": 52,
-          "totalPoints": 576,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 10,
-          "points": 65,
-          "totalPoints": 641,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 11,
-          "points": 30,
-          "totalPoints": 671,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 12,
-          "points": 45,
-          "totalPoints": 716,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 13,
-          "points": 50,
-          "totalPoints": 766,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 14,
-          "points": 63,
-          "totalPoints": 829,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 15,
-          "points": 83,
-          "totalPoints": 912,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 16,
-          "points": 77,
-          "totalPoints": 989,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 17,
-          "points": 70,
-          "totalPoints": 1059,
-          "transferCost": 0,
-          "activeChip": "bboost"
-        },
-        {
-          "event": 18,
-          "points": 54,
-          "totalPoints": 1113,
-          "transferCost": 0,
-          "activeChip": "freehit"
-        }
-      ],
-      "chips": [
-        {
-          "name": "3xc",
-          "time": "2026-09-04T09:23:44.450210Z",
-          "event": 3
-        },
-        {
-          "name": "wildcard",
-          "time": "2026-10-23T15:30:00.649850Z",
-          "event": 8
-        },
-        {
-          "name": "bboost",
-          "time": "2026-12-26T01:57:17.220290Z",
-          "event": 17
-        },
-        {
-          "name": "freehit",
-          "time": "2026-12-29T14:46:04.419131Z",
-          "event": 18
-        }
-      ],
-      "rvfaRank": 9
+      "rvfaRank": 11
     },
     {
       "entryId": 5396687,
@@ -18256,320 +18569,305 @@
           "event": 14
         }
       ],
-      "rvfaRank": 10
+      "rvfaRank": 12
     },
     {
-      "entryId": 3618251,
+      "entryId": 5208357,
       "divisions": [
-        "premier-league"
+        "championship"
       ],
-      "totalPoints": 1048,
-      "rank": 1357677,
+      "totalPoints": 1065,
+      "rank": 2120255,
       "gameweeks": [
         {
           "event": 1,
-          "points": 53,
-          "totalPoints": 53,
+          "points": 52,
+          "totalPoints": 52,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 2,
-          "points": 53,
-          "totalPoints": 106,
+          "points": 99,
+          "totalPoints": 151,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 3,
-          "points": 69,
-          "totalPoints": 175,
+          "points": 63,
+          "totalPoints": 214,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 4,
+          "points": 79,
+          "totalPoints": 293,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 5,
+          "points": 62,
+          "totalPoints": 355,
+          "transferCost": 0,
+          "activeChip": "3xc"
+        },
+        {
+          "event": 6,
+          "points": 55,
+          "totalPoints": 410,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 7,
+          "points": 47,
+          "totalPoints": 457,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 8,
+          "points": 66,
+          "totalPoints": 523,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 9,
+          "points": 31,
+          "totalPoints": 554,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 10,
+          "points": 59,
+          "totalPoints": 613,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 11,
+          "points": 37,
+          "totalPoints": 650,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 12,
+          "points": 63,
+          "totalPoints": 713,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 13,
+          "points": 46,
+          "totalPoints": 759,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 14,
+          "points": 71,
+          "totalPoints": 830,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 15,
+          "points": 45,
+          "totalPoints": 875,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 16,
+          "points": 91,
+          "totalPoints": 966,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 17,
+          "points": 42,
+          "totalPoints": 1008,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 18,
+          "points": 57,
+          "totalPoints": 1065,
+          "transferCost": 0,
+          "activeChip": null
+        }
+      ],
+      "chips": [
+        {
+          "name": "3xc",
+          "time": "2026-09-18T15:39:10.489294Z",
+          "event": 5
+        }
+      ],
+      "rvfaRank": 13
+    },
+    {
+      "entryId": 4435155,
+      "divisions": [
+        "championship"
+      ],
+      "totalPoints": 1037,
+      "rank": 2981838,
+      "gameweeks": [
+        {
+          "event": 1,
+          "points": 40,
+          "totalPoints": 40,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 2,
+          "points": 120,
+          "totalPoints": 160,
+          "transferCost": 0,
+          "activeChip": "bboost"
+        },
+        {
+          "event": 3,
+          "points": 59,
+          "totalPoints": 219,
           "transferCost": 0,
           "activeChip": "freehit"
         },
         {
           "event": 4,
-          "points": 71,
-          "totalPoints": 246,
+          "points": 72,
+          "totalPoints": 291,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 5,
-          "points": 42,
-          "totalPoints": 288,
+          "points": 37,
+          "totalPoints": 328,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 6,
-          "points": 76,
-          "totalPoints": 364,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 7,
-          "points": 50,
-          "totalPoints": 414,
+          "points": 63,
+          "totalPoints": 391,
           "transferCost": 0,
           "activeChip": "wildcard"
         },
         {
+          "event": 7,
+          "points": 62,
+          "totalPoints": 453,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
           "event": 8,
-          "points": 52,
-          "totalPoints": 466,
+          "points": 40,
+          "totalPoints": 493,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 9,
-          "points": 62,
-          "totalPoints": 528,
+          "points": 56,
+          "totalPoints": 549,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 10,
-          "points": 83,
-          "totalPoints": 611,
+          "points": 55,
+          "totalPoints": 604,
           "transferCost": 0,
-          "activeChip": "bboost"
+          "activeChip": null
         },
         {
           "event": 11,
-          "points": 30,
-          "totalPoints": 641,
+          "points": 34,
+          "totalPoints": 638,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 12,
-          "points": 62,
-          "totalPoints": 703,
+          "points": 52,
+          "totalPoints": 690,
           "transferCost": 0,
-          "activeChip": "3xc"
+          "activeChip": null
         },
         {
           "event": 13,
-          "points": 75,
-          "totalPoints": 778,
+          "points": 47,
+          "totalPoints": 737,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 14,
-          "points": 32,
-          "totalPoints": 810,
+          "points": 44,
+          "totalPoints": 781,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 15,
-          "points": 83,
-          "totalPoints": 893,
+          "points": 50,
+          "totalPoints": 831,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 16,
-          "points": 66,
-          "totalPoints": 959,
+          "points": 78,
+          "totalPoints": 909,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 17,
-          "points": 69,
-          "totalPoints": 1028,
+          "points": 64,
+          "totalPoints": 973,
           "transferCost": 0,
           "activeChip": null
         },
         {
           "event": 18,
-          "points": 83,
-          "totalPoints": 1111,
+          "points": 64,
+          "totalPoints": 1037,
           "transferCost": 0,
           "activeChip": null
         }
       ],
       "chips": [
         {
+          "name": "bboost",
+          "time": "2026-08-28T14:29:41.678886Z",
+          "event": 2
+        },
+        {
           "name": "freehit",
-          "time": "2026-09-03T03:37:06.577546Z",
+          "time": "2026-09-04T13:50:54.057315Z",
           "event": 3
         },
         {
           "name": "wildcard",
-          "time": "2026-10-13T04:00:44.748694Z",
-          "event": 7
-        },
-        {
-          "name": "bboost",
-          "time": "2026-11-02T01:30:31.119602Z",
-          "event": 10
-        },
-        {
-          "name": "3xc",
-          "time": "2026-11-27T12:48:55.806688Z",
-          "event": 12
+          "time": "2026-10-09T16:06:10.688940Z",
+          "event": 6
         }
       ],
-      "rvfaRank": 11
-    },
-    {
-      "entryId": 4698781,
-      "divisions": [
-        "premier-league"
-      ],
-      "totalPoints": 1042,
-      "rank": 1528738,
-      "gameweeks": [
-        {
-          "event": 1,
-          "points": 51,
-          "totalPoints": 51,
-          "transferCost": 0,
-          "activeChip": "bboost"
-        },
-        {
-          "event": 2,
-          "points": 85,
-          "totalPoints": 136,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 3,
-          "points": 51,
-          "totalPoints": 183,
-          "transferCost": 4,
-          "activeChip": null
-        },
-        {
-          "event": 4,
-          "points": 56,
-          "totalPoints": 239,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 5,
-          "points": 53,
-          "totalPoints": 292,
-          "transferCost": 0,
-          "activeChip": "wildcard"
-        },
-        {
-          "event": 6,
-          "points": 67,
-          "totalPoints": 359,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 7,
-          "points": 68,
-          "totalPoints": 427,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 8,
-          "points": 42,
-          "totalPoints": 469,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 9,
-          "points": 47,
-          "totalPoints": 516,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 10,
-          "points": 64,
-          "totalPoints": 580,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 11,
-          "points": 48,
-          "totalPoints": 628,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 12,
-          "points": 49,
-          "totalPoints": 677,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 13,
-          "points": 52,
-          "totalPoints": 729,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 14,
-          "points": 57,
-          "totalPoints": 786,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 15,
-          "points": 83,
-          "totalPoints": 869,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 16,
-          "points": 79,
-          "totalPoints": 948,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 17,
-          "points": 65,
-          "totalPoints": 1013,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 18,
-          "points": 80,
-          "totalPoints": 1093,
-          "transferCost": 0,
-          "activeChip": "3xc"
-        }
-      ],
-      "chips": [
-        {
-          "name": "bboost",
-          "time": "2026-08-21T14:21:45.391904Z",
-          "event": 1
-        },
-        {
-          "name": "wildcard",
-          "time": "2026-09-18T16:43:47.980050Z",
-          "event": 5
-        },
-        {
-          "name": "3xc",
-          "time": "2026-12-29T15:03:52.162650Z",
-          "event": 18
-        }
-      ],
-      "rvfaRank": 12
+      "rvfaRank": 14
     },
     {
       "entryId": 1766922,
@@ -18728,7 +19026,7 @@
           "event": 18
         }
       ],
-      "rvfaRank": 13
+      "rvfaRank": 15
     },
     {
       "entryId": 1764923,
@@ -18887,151 +19185,7 @@
           "event": 18
         }
       ],
-      "rvfaRank": 14
-    },
-    {
-      "entryId": 5208357,
-      "divisions": [
-        "championship"
-      ],
-      "totalPoints": 1027,
-      "rank": 1939399,
-      "gameweeks": [
-        {
-          "event": 1,
-          "points": 52,
-          "totalPoints": 52,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 2,
-          "points": 99,
-          "totalPoints": 151,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 3,
-          "points": 63,
-          "totalPoints": 214,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 4,
-          "points": 79,
-          "totalPoints": 293,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 5,
-          "points": 62,
-          "totalPoints": 355,
-          "transferCost": 0,
-          "activeChip": "3xc"
-        },
-        {
-          "event": 6,
-          "points": 55,
-          "totalPoints": 410,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 7,
-          "points": 47,
-          "totalPoints": 457,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 8,
-          "points": 66,
-          "totalPoints": 523,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 9,
-          "points": 31,
-          "totalPoints": 554,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 10,
-          "points": 59,
-          "totalPoints": 613,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 11,
-          "points": 37,
-          "totalPoints": 650,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 12,
-          "points": 63,
-          "totalPoints": 713,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 13,
-          "points": 46,
-          "totalPoints": 759,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 14,
-          "points": 71,
-          "totalPoints": 830,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 15,
-          "points": 45,
-          "totalPoints": 875,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 16,
-          "points": 91,
-          "totalPoints": 966,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 17,
-          "points": 42,
-          "totalPoints": 1008,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 18,
-          "points": 57,
-          "totalPoints": 1065,
-          "transferCost": 0,
-          "activeChip": null
-        }
-      ],
-      "chips": [
-        {
-          "name": "3xc",
-          "time": "2026-09-18T15:39:10.489294Z",
-          "event": 5
-        }
-      ],
-      "rvfaRank": 15
+      "rvfaRank": 16
     },
     {
       "entryId": 1749379,
@@ -19190,7 +19344,7 @@
           "event": 15
         }
       ],
-      "rvfaRank": 16
+      "rvfaRank": 17
     },
     {
       "entryId": 5759540,
@@ -19344,7 +19498,151 @@
           "event": 18
         }
       ],
-      "rvfaRank": 17
+      "rvfaRank": 18
+    },
+    {
+      "entryId": 7392446,
+      "divisions": [
+        "championship"
+      ],
+      "totalPoints": 999,
+      "rank": 4238251,
+      "gameweeks": [
+        {
+          "event": 1,
+          "points": 45,
+          "totalPoints": 45,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 2,
+          "points": 98,
+          "totalPoints": 143,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 3,
+          "points": 48,
+          "totalPoints": 191,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 4,
+          "points": 69,
+          "totalPoints": 260,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 5,
+          "points": 49,
+          "totalPoints": 309,
+          "transferCost": 0,
+          "activeChip": "wildcard"
+        },
+        {
+          "event": 6,
+          "points": 67,
+          "totalPoints": 376,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 7,
+          "points": 76,
+          "totalPoints": 452,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 8,
+          "points": 56,
+          "totalPoints": 508,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 9,
+          "points": 50,
+          "totalPoints": 558,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 10,
+          "points": 47,
+          "totalPoints": 605,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 11,
+          "points": 29,
+          "totalPoints": 634,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 12,
+          "points": 58,
+          "totalPoints": 692,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 13,
+          "points": 48,
+          "totalPoints": 740,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 14,
+          "points": 44,
+          "totalPoints": 784,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 15,
+          "points": 43,
+          "totalPoints": 827,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 16,
+          "points": 59,
+          "totalPoints": 886,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 17,
+          "points": 59,
+          "totalPoints": 945,
+          "transferCost": 0,
+          "activeChip": null
+        },
+        {
+          "event": 18,
+          "points": 54,
+          "totalPoints": 999,
+          "transferCost": 0,
+          "activeChip": null
+        }
+      ],
+      "chips": [
+        {
+          "name": "wildcard",
+          "time": "2026-09-18T15:28:28.786258Z",
+          "event": 5
+        }
+      ],
+      "rvfaRank": 19
     },
     {
       "entryId": 5459611,
@@ -19493,7 +19791,7 @@
           "event": 16
         }
       ],
-      "rvfaRank": 18
+      "rvfaRank": 20
     },
     {
       "entryId": 4063394,
@@ -19647,161 +19945,7 @@
           "event": 18
         }
       ],
-      "rvfaRank": 19
-    },
-    {
-      "entryId": 4435155,
-      "divisions": [
-        "championship"
-      ],
-      "totalPoints": 988,
-      "rank": 3245585,
-      "gameweeks": [
-        {
-          "event": 1,
-          "points": 40,
-          "totalPoints": 40,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 2,
-          "points": 120,
-          "totalPoints": 160,
-          "transferCost": 0,
-          "activeChip": "bboost"
-        },
-        {
-          "event": 3,
-          "points": 59,
-          "totalPoints": 219,
-          "transferCost": 0,
-          "activeChip": "freehit"
-        },
-        {
-          "event": 4,
-          "points": 72,
-          "totalPoints": 291,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 5,
-          "points": 37,
-          "totalPoints": 328,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 6,
-          "points": 63,
-          "totalPoints": 391,
-          "transferCost": 0,
-          "activeChip": "wildcard"
-        },
-        {
-          "event": 7,
-          "points": 62,
-          "totalPoints": 453,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 8,
-          "points": 40,
-          "totalPoints": 493,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 9,
-          "points": 56,
-          "totalPoints": 549,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 10,
-          "points": 55,
-          "totalPoints": 604,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 11,
-          "points": 34,
-          "totalPoints": 638,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 12,
-          "points": 52,
-          "totalPoints": 690,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 13,
-          "points": 47,
-          "totalPoints": 737,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 14,
-          "points": 44,
-          "totalPoints": 781,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 15,
-          "points": 50,
-          "totalPoints": 831,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 16,
-          "points": 78,
-          "totalPoints": 909,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 17,
-          "points": 64,
-          "totalPoints": 973,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 18,
-          "points": 64,
-          "totalPoints": 1037,
-          "transferCost": 0,
-          "activeChip": null
-        }
-      ],
-      "chips": [
-        {
-          "name": "bboost",
-          "time": "2026-08-28T14:29:41.678886Z",
-          "event": 2
-        },
-        {
-          "name": "freehit",
-          "time": "2026-09-04T13:50:54.057315Z",
-          "event": 3
-        },
-        {
-          "name": "wildcard",
-          "time": "2026-10-09T16:06:10.688940Z",
-          "event": 6
-        }
-      ],
-      "rvfaRank": 20
+      "rvfaRank": 21
     },
     {
       "entryId": 3115508,
@@ -19958,150 +20102,6 @@
           "name": "3xc",
           "time": "2026-10-10T03:31:54.118836Z",
           "event": 6
-        }
-      ],
-      "rvfaRank": 21
-    },
-    {
-      "entryId": 7392446,
-      "divisions": [
-        "championship"
-      ],
-      "totalPoints": 966,
-      "rank": 4022172,
-      "gameweeks": [
-        {
-          "event": 1,
-          "points": 45,
-          "totalPoints": 45,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 2,
-          "points": 98,
-          "totalPoints": 143,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 3,
-          "points": 48,
-          "totalPoints": 191,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 4,
-          "points": 69,
-          "totalPoints": 260,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 5,
-          "points": 49,
-          "totalPoints": 309,
-          "transferCost": 0,
-          "activeChip": "wildcard"
-        },
-        {
-          "event": 6,
-          "points": 67,
-          "totalPoints": 376,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 7,
-          "points": 76,
-          "totalPoints": 452,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 8,
-          "points": 56,
-          "totalPoints": 508,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 9,
-          "points": 50,
-          "totalPoints": 558,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 10,
-          "points": 47,
-          "totalPoints": 605,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 11,
-          "points": 29,
-          "totalPoints": 634,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 12,
-          "points": 58,
-          "totalPoints": 692,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 13,
-          "points": 48,
-          "totalPoints": 740,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 14,
-          "points": 44,
-          "totalPoints": 784,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 15,
-          "points": 43,
-          "totalPoints": 827,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 16,
-          "points": 59,
-          "totalPoints": 886,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 17,
-          "points": 59,
-          "totalPoints": 945,
-          "transferCost": 0,
-          "activeChip": null
-        },
-        {
-          "event": 18,
-          "points": 54,
-          "totalPoints": 999,
-          "transferCost": 0,
-          "activeChip": null
-        }
-      ],
-      "chips": [
-        {
-          "name": "wildcard",
-          "time": "2026-09-18T15:28:28.786258Z",
-          "event": 5
         }
       ],
       "rvfaRank": 22
@@ -20865,8 +20865,8 @@
       "divisions": [
         "championship"
       ],
-      "totalPoints": 908,
-      "rank": 6014763,
+      "totalPoints": 931,
+      "rank": 6424655,
       "gameweeks": [
         {
           "event": 1,
@@ -21681,12 +21681,12 @@
         {
           "event": 18,
           "points": 77,
-          "total_points": 1139,
+          "total_points": 1193,
           "rank": 996597,
           "rank_sort": 1010612,
-          "overall_rank": 96440,
+          "overall_rank": 103414,
           "percentile_rank": 10,
-          "overall_rank_percentage": "0.8",
+          "overall_rank_percentage": "0.9",
           "bank": 0,
           "value": 1036,
           "event_transfers": 0,
@@ -40519,12 +40519,12 @@
         {
           "event": 18,
           "points": 63,
-          "total_points": 1120,
+          "total_points": 1156,
           "rank": 3100331,
           "rank_sort": 3118395,
-          "overall_rank": 204707,
+          "overall_rank": 354541,
           "percentile_rank": 30,
-          "overall_rank_percentage": "2",
+          "overall_rank_percentage": "3",
           "bank": 30,
           "value": 1039,
           "event_transfers": 0,
@@ -49702,12 +49702,12 @@
         {
           "event": 18,
           "points": 54,
-          "total_points": 1085,
+          "total_points": 1113,
           "rank": 5360785,
           "rank_sort": 5421406,
-          "overall_rank": 603512,
+          "overall_rank": 976905,
           "percentile_rank": 50,
-          "overall_rank_percentage": "5",
+          "overall_rank_percentage": "8",
           "bank": 2,
           "value": 1028,
           "event_transfers": 0,
@@ -52817,12 +52817,12 @@
         {
           "event": 18,
           "points": 83,
-          "total_points": 1048,
+          "total_points": 1111,
           "rank": 552517,
           "rank_sort": 567130,
-          "overall_rank": 1357677,
+          "overall_rank": 1011011,
           "percentile_rank": 5,
-          "overall_rank_percentage": "12",
+          "overall_rank_percentage": "9",
           "bank": 2,
           "value": 1027,
           "event_transfers": 0,
@@ -59112,12 +59112,12 @@
         {
           "event": 18,
           "points": 80,
-          "total_points": 1042,
+          "total_points": 1093,
           "rank": 808155,
           "rank_sort": 814114,
-          "overall_rank": 1528738,
+          "overall_rank": 1408108,
           "percentile_rank": 10,
-          "overall_rank_percentage": "13",
+          "overall_rank_percentage": "12",
           "bank": 24,
           "value": 1019,
           "event_transfers": 2,
@@ -68664,12 +68664,12 @@
         {
           "event": 18,
           "points": 57,
-          "total_points": 1027,
+          "total_points": 1065,
           "rank": 4551834,
           "rank_sort": 4629556,
-          "overall_rank": 1939399,
+          "overall_rank": 2120255,
           "percentile_rank": 40,
-          "overall_rank_percentage": "17",
+          "overall_rank_percentage": "18",
           "bank": 22,
           "value": 1000,
           "event_transfers": 0,
@@ -77697,12 +77697,12 @@
         {
           "event": 18,
           "points": 64,
-          "total_points": 988,
+          "total_points": 1037,
           "rank": 3060644,
           "rank_sort": 3073591,
-          "overall_rank": 3245585,
+          "overall_rank": 2981838,
           "percentile_rank": 30,
-          "overall_rank_percentage": "28",
+          "overall_rank_percentage": "26",
           "bank": 4,
           "value": 1026,
           "event_transfers": 2,
@@ -87061,12 +87061,12 @@
         {
           "event": 18,
           "points": 54,
-          "total_points": 966,
+          "total_points": 999,
           "rank": 5360785,
           "rank_sort": 5479069,
-          "overall_rank": 4022172,
+          "overall_rank": 4238251,
           "percentile_rank": 50,
-          "overall_rank_percentage": "35",
+          "overall_rank_percentage": "37",
           "bank": 3,
           "value": 1001,
           "event_transfers": 0,
@@ -105457,12 +105457,12 @@
         {
           "event": 18,
           "points": 39,
-          "total_points": 908,
+          "total_points": 931,
           "rank": 9233183,
           "rank_sort": 9301689,
-          "overall_rank": 6014763,
+          "overall_rank": 6424655,
           "percentile_rank": 85,
-          "overall_rank_percentage": "53",
+          "overall_rank_percentage": "56",
           "bank": 3,
           "value": 990,
           "event_transfers": 0,
