@@ -272,20 +272,29 @@ function normalizeManagerTransfers(raw) {
   }));
 }
 
-function collectTransferPlayerIds(managerDataByEntryId) {
+function addPlayerId(ids, value) {
+  if (value != null && Number.isFinite(Number(value))) {
+    ids.add(Number(value));
+  }
+}
+
+function collectLookupPlayerIds(managerDataByEntryId) {
   const ids = new Set();
 
   for (const manager of managerDataByEntryId.values()) {
     for (const transfer of manager.transfers ?? []) {
-      const a = transfer.elementIn;
-      const b = transfer.elementOut;
+      addPlayerId(ids, transfer.elementIn);
+      addPlayerId(ids, transfer.elementOut);
+    }
 
-      if (a != null && Number.isFinite(Number(a))) {
-        ids.add(Number(a));
+    for (const event of manager.eventDetails ?? []) {
+      for (const pick of event.picks ?? []) {
+        addPlayerId(ids, pick.element);
       }
 
-      if (b != null && Number.isFinite(Number(b))) {
-        ids.add(Number(b));
+      for (const sub of event.automaticSubs ?? []) {
+        addPlayerId(ids, sub.element_in);
+        addPlayerId(ids, sub.element_out);
       }
     }
   }
@@ -306,10 +315,40 @@ function buildPlayerLookup(bootstrap, playerIds) {
     lookup[String(el.id)] = {
       webName: el.web_name,
       teamShort: teamShortById.get(el.team) ?? "",
+      teamCode: el.team_code ?? null,
+      elementType: el.element_type ?? null,
     };
   }
 
   return lookup;
+}
+
+async function fetchGameweekPlayerStats(eventIds, playerIds) {
+  const statsByEvent = {};
+
+  for (const eventId of eventIds) {
+    try {
+      const live = await fetchJson(`/event/${eventId}/live/`);
+      const eventStats = {};
+
+      for (const element of live.elements ?? []) {
+        if (!playerIds.has(element.id)) {
+          continue;
+        }
+
+        eventStats[String(element.id)] = {
+          points: element.stats?.total_points ?? 0,
+          minutes: element.stats?.minutes ?? 0,
+        };
+      }
+
+      statsByEvent[String(eventId)] = eventStats;
+    } catch (error) {
+      console.warn(`Skipping live stats for gameweek ${eventId}: ${error.message}`);
+    }
+  }
+
+  return statsByEvent;
 }
 
 async function fetchManager(entryId, eventIds) {
@@ -562,7 +601,10 @@ async function main() {
     managerDataByEntryId,
   );
   const combinedStandings = buildCombinedStandings(managers);
-  const playerLookup = buildPlayerLookup(bootstrap, collectTransferPlayerIds(managerDataByEntryId));
+  const playerIds = collectLookupPlayerIds(managerDataByEntryId);
+  const playerLookup = buildPlayerLookup(bootstrap, playerIds);
+  console.log(`Fetching live player stats for ${eventIds.length} gameweeks...`);
+  const gameweekPlayerStats = await fetchGameweekPlayerStats(eventIds, playerIds);
   const payload = {
     generatedAt: new Date().toISOString(),
     season: season.key,
@@ -570,6 +612,7 @@ async function main() {
     currentGameweek: bootstrap.events.find((event) => event.is_current)?.id ?? null,
     totalPlayers: bootstrap.total_players ?? null,
     playerLookup,
+    gameweekPlayerStats,
     rvfaLeague,
     cup: rvfaLeague.cup,
     divisions: divisionStandings,

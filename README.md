@@ -91,6 +91,7 @@ The current season data file includes:
 - active chip usage by gameweek
 - transfer hits by gameweek
 - picks and automatic substitutions for each started gameweek
+- player names, clubs, and live gameweek points for squad display
 
 Past seasons stay in `docs/data/seasons/` and remain listed in `docs/data/manifest.json`. When a new FPL season starts, add a new season entry, set `currentSeason` to the new key, and leave the previous season file untouched. Fetch will not run until that new season has positive FPL classic league IDs in `rvfa.config.json`.
 

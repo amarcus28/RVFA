@@ -3659,6 +3659,330 @@ function hideManagerDashboard() {
   }
 }
 
+function hideManagerSquad() {
+  const root = document.querySelector("#manager-squad");
+
+  if (root) {
+    root.hidden = true;
+  }
+}
+
+function squadEventsWithPicks(manager) {
+  return [...(manager?.eventDetails ?? [])]
+    .filter((event) => Array.isArray(event.picks) && event.picks.length > 0)
+    .sort((left, right) => Number(left.event) - Number(right.event));
+}
+
+function latestSquadEvent(manager) {
+  const events = squadEventsWithPicks(manager);
+
+  return events.length ? events[events.length - 1] : null;
+}
+
+function playerLookupRow(data, elementId) {
+  return data?.playerLookup?.[String(elementId)] ?? null;
+}
+
+const TEAM_CODE_BY_SHORT = {
+  ARS: 3,
+  AVL: 7,
+  BOU: 91,
+  BRE: 94,
+  BHA: 36,
+  BUR: 90,
+  CHE: 8,
+  COV: 9,
+  CRY: 31,
+  EVE: 11,
+  FUL: 54,
+  HUL: 88,
+  IPS: 40,
+  LEE: 2,
+  LEI: 13,
+  LIV: 14,
+  MCI: 43,
+  MUN: 1,
+  NEW: 4,
+  NFO: 17,
+  SHU: 49,
+  SOU: 20,
+  SUN: 56,
+  TOT: 6,
+  WHU: 21,
+  WOL: 39,
+};
+
+function playerShirtUrl(player, elementType) {
+  const teamCode = player?.teamCode ?? TEAM_CODE_BY_SHORT[player?.teamShort] ?? null;
+
+  if (teamCode == null || teamCode === "") {
+    return null;
+  }
+
+  const keeperSuffix = Number(elementType) === 1 ? "_1" : "";
+
+  return `https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_${teamCode}${keeperSuffix}-110.webp`;
+}
+
+function gameweekPlayerStat(data, eventId, elementId) {
+  return data?.gameweekPlayerStats?.[String(eventId)]?.[String(elementId)] ?? null;
+}
+
+function pickDisplayPoints(pick, stat) {
+  if (!stat || stat.points == null || !Number.isFinite(Number(stat.points))) {
+    return null;
+  }
+
+  const raw = Number(stat.points);
+  const multiplier = Number(pick?.multiplier);
+
+  if (Number.isFinite(multiplier) && multiplier > 0) {
+    return raw * multiplier;
+  }
+
+  return raw;
+}
+
+function benchSlotLabel(pick, benchPicks) {
+  if (Number(pick.element_type) === 1) {
+    return "GKP";
+  }
+
+  const outfield = benchPicks.filter((candidate) => Number(candidate.element_type) !== 1);
+  const index = outfield.findIndex((candidate) => candidate.element === pick.element) + 1;
+  const position = { 2: "DEF", 3: "MID", 4: "FWD" }[Number(pick.element_type)] ?? "";
+
+  return `${index}. ${position}`.trim();
+}
+
+function eventHasPlayerStats(data, eventId) {
+  const stats = data?.gameweekPlayerStats?.[String(eventId)];
+
+  return Boolean(stats && Object.keys(stats).length);
+}
+
+function renderSquadPlayerCard(
+  pick,
+  data,
+  eventId,
+  { bench = false, subbedIn = false, subbedOut = false, showPoints = true } = {},
+) {
+  const player = playerLookupRow(data, pick.element);
+  const name = player?.webName ?? `Player #${formatCount(pick.element)}`;
+  const team = player?.teamShort ?? "";
+  const elementType = pick.element_type ?? player?.elementType;
+  const shirtUrl = playerShirtUrl(player, elementType);
+  const points = showPoints ? pickDisplayPoints(pick, gameweekPlayerStat(data, eventId, pick.element)) : null;
+  const pointsLabel = points == null ? "—" : formatCount(points);
+  const captainBadge = pick.is_captain
+    ? '<span class="fpl-player-badge" title="Captain">C</span>'
+    : pick.is_vice_captain
+      ? '<span class="fpl-player-badge fpl-player-badge--v" title="Vice-captain">V</span>'
+      : "";
+  const subBadge = subbedIn
+    ? '<span class="fpl-player-sub" title="Came on as an automatic substitute">IN</span>'
+    : subbedOut
+      ? '<span class="fpl-player-sub" title="Substituted off">OUT</span>'
+      : "";
+  const shirt = shirtUrl
+    ? `<img class="fpl-player-shirt" src="${escapeHtml(shirtUrl)}" alt="" width="58" height="66" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
+       <span class="fpl-player-shirt-fallback" hidden>${escapeHtml(team || "XI")}</span>`
+    : `<span class="fpl-player-shirt-fallback">${escapeHtml(team || "XI")}</span>`;
+  const title = [name, team, points == null ? null : `${formatCount(points)} pts`].filter(Boolean).join(" · ");
+  const pointsHtml = showPoints ? `<div class="fpl-player-points">${escapeHtml(pointsLabel)}</div>` : "";
+
+  return `
+    <div class="fpl-player${bench ? " is-benched" : ""}${subbedOut ? " is-subbed-out" : ""}" title="${escapeHtml(title)}">
+      <div class="fpl-player-shirt-wrap">
+        ${shirt}
+        ${captainBadge}
+        ${subBadge}
+      </div>
+      <div class="fpl-player-name">${escapeHtml(name)}</div>
+      ${pointsHtml}
+    </div>
+  `;
+}
+
+function renderSquadGameweekNav(root, events, selectedEventId) {
+  const prev = document.querySelector("#manager-squad-prev");
+  const next = document.querySelector("#manager-squad-next");
+  const select = document.querySelector("#manager-squad-gw");
+
+  if (!prev || !next || !select) {
+    return;
+  }
+
+  const selectedIndex = events.findIndex((event) => Number(event.event) === Number(selectedEventId));
+
+  select.innerHTML = events
+    .map((event) => {
+      const selected = Number(event.event) === Number(selectedEventId) ? " selected" : "";
+      const chip = formatChip(event.activeChip);
+      const chipSuffix = chip && chip !== "-" ? ` · ${chip}` : "";
+
+      return `<option value="${event.event}"${selected}>GW${event.event}${chipSuffix}</option>`;
+    })
+    .join("");
+
+  prev.disabled = selectedIndex <= 0;
+  next.disabled = selectedIndex < 0 || selectedIndex >= events.length - 1;
+  root._squadEvents = events;
+}
+
+function wireSquadGameweekNav(root) {
+  if (root._squadNavWired) {
+    return;
+  }
+
+  const prev = document.querySelector("#manager-squad-prev");
+  const next = document.querySelector("#manager-squad-next");
+  const select = document.querySelector("#manager-squad-gw");
+
+  if (!prev || !next || !select) {
+    return;
+  }
+
+  const showRelativeGameweek = (delta) => {
+    const state = root._squadState;
+    const events = state?.events ?? [];
+    const index = events.findIndex((event) => Number(event.event) === Number(state?.eventId));
+    const nextEvent = events[index + delta];
+
+    if (!state || !nextEvent) {
+      return;
+    }
+
+    renderManagerSquad(state.manager, state.data, nextEvent.event);
+  };
+
+  prev.addEventListener("click", () => showRelativeGameweek(-1));
+  next.addEventListener("click", () => showRelativeGameweek(1));
+  select.addEventListener("change", () => {
+    const state = root._squadState;
+
+    if (!state) {
+      return;
+    }
+
+    renderManagerSquad(state.manager, state.data, Number(select.value));
+  });
+
+  root._squadNavWired = true;
+}
+
+function renderManagerSquad(manager, data, eventId = null) {
+  const root = document.querySelector("#manager-squad");
+  const meta = document.querySelector("#manager-squad-meta");
+  const pitch = document.querySelector("#manager-squad-pitch");
+
+  if (!root || !meta || !pitch) {
+    return;
+  }
+
+  const events = squadEventsWithPicks(manager);
+  const event =
+    events.find((candidate) => Number(candidate.event) === Number(eventId)) ?? latestSquadEvent(manager);
+
+  if (!event) {
+    root.hidden = true;
+    root._squadState = null;
+    return;
+  }
+
+  root._squadState = { manager, data, events, eventId: event.event };
+  wireSquadGameweekNav(root);
+  renderSquadGameweekNav(root, events, event.event);
+
+  const picks = [...event.picks].sort((a, b) => Number(a.position) - Number(b.position));
+  const starters = picks.filter((pick) => Number(pick.position) <= 11);
+  const bench = picks.filter((pick) => Number(pick.position) >= 12);
+  const subbedOut = new Set((event.automaticSubs ?? []).map((sub) => Number(sub.element_out)));
+  const subbedIn = new Set((event.automaticSubs ?? []).map((sub) => Number(sub.element_in)));
+  const rows = [1, 2, 3, 4]
+    .map((elementType) => starters.filter((pick) => Number(pick.element_type) === elementType))
+    .filter((row) => row.length > 0);
+  const showPoints = eventHasPlayerStats(data, event.event);
+  const history = event.entryHistory ?? {};
+  const chip = formatChip(event.activeChip);
+  const points = formatGameweekPoints({ entryHistory: history });
+  const officialUrl = eventUrl(manager.id, event.event);
+  const metaParts = [`GW${event.event}`];
+
+  if (chip && chip !== "-") {
+    metaParts.push(chip);
+  }
+
+  if (history.points != null) {
+    metaParts.push(`${points} pts`);
+  }
+
+  root.hidden = false;
+  meta.innerHTML = officialUrl
+    ? `${escapeHtml(metaParts.join(" · "))} · <a class="team-link" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">FPL</a>`
+    : escapeHtml(metaParts.join(" · "));
+
+  const pitchRows = rows
+    .map(
+      (row) => `
+        <div class="fpl-pitch-row">
+          ${row
+            .map((pick) =>
+              renderSquadPlayerCard(pick, data, event.event, {
+                subbedIn: subbedIn.has(Number(pick.element)),
+                subbedOut: subbedOut.has(Number(pick.element)),
+                showPoints,
+              }),
+            )
+            .join("")}
+        </div>
+      `,
+    )
+    .join("");
+
+  const benchHtml = bench.length
+    ? `
+      <div class="fpl-bench">
+        <p class="fpl-bench-label">Substitutes</p>
+        <div class="fpl-bench-row">
+          ${bench
+            .map(
+              (pick) => `
+                <div class="fpl-bench-slot">
+                  <p class="fpl-bench-pos">${escapeHtml(benchSlotLabel(pick, bench))}</p>
+                  ${renderSquadPlayerCard(pick, data, event.event, {
+                    bench: true,
+                    subbedIn: subbedIn.has(Number(pick.element)),
+                    subbedOut: subbedOut.has(Number(pick.element)),
+                    showPoints,
+                  })}
+                </div>
+              `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+    : "";
+
+  pitch.innerHTML = `
+    <div class="fpl-pitch">
+      <div class="fpl-pitch-markings" aria-hidden="true">
+        <svg viewBox="0 0 560 430" preserveAspectRatio="none">
+          <rect x="18" y="12" width="524" height="406" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="3" />
+          <path d="M18 12 H542" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="3" />
+          <rect x="168" y="12" width="224" height="78" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="3" />
+          <rect x="214" y="12" width="132" height="36" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="3" />
+          <circle cx="280" cy="418" r="54" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3" />
+          <path d="M18 418 H542" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3" />
+        </svg>
+      </div>
+      <div class="fpl-pitch-rows">${pitchRows}</div>
+      ${benchHtml}
+    </div>
+  `;
+}
+
 function resolveManagerLookup(data) {
   const params = new URLSearchParams(window.location.search);
   const identity =
@@ -3706,6 +4030,7 @@ function renderManagerPage(data) {
 
     body.innerHTML = '<tr><td colspan="7">No manager data found.</td></tr>';
     hideManagerDashboard();
+    hideManagerSquad();
 
     return;
   }
@@ -3714,6 +4039,7 @@ function renderManagerPage(data) {
   summary.textContent = `${identity?.name ?? team.playerName} · ${divisionLabels(data, manager.divisions).join(", ") || "RVFA"}`;
 
   initManagerDashboard(manager, data, team);
+  renderManagerSquad(manager, data);
   const openingFtByGameweek = rvfaOpeningFreeTransfersByGameweek(manager);
 
   body.innerHTML = [...manager.eventDetails]
